@@ -40,8 +40,8 @@ export default async function LeapTwoCrewPage() {
           itemListElement: crew.map((member) => ({ '@type': 'ListItem', url: absoluteUrl(`/team/${member.slug}`), name: member.name })),
         },
       }) }} />
-      <section className="crew-hero">
-        <Image alt="Crew hands adjust the suspension linkage on LEAP-One’s aluminium chassis at the ERC 2026 finals." fetchPriority="high" fill preload sizes="100vw" src="/media/erc-2026-finals-hero-leap-2.jpg" />
+      <section className="crew-hero crew-hero--leap-2">
+        <Image alt="The HSM Aries team lines up outside the AGH building at the ERC 2026 finals with the German and Thuringian flags, LEAP-One and the quadcopter at the centre." fetchPriority="high" fill preload sizes="100vw" src="/media/erc-2026-finals-52-team-lineup-with-flags.jpg" />
         <div aria-hidden="true" className="crew-hero__shade" />
         <div className="crew-hero__copy">
           <span>PERSONNEL / Leap-2</span>

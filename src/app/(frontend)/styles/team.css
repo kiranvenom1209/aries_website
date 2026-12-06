@@ -571,3 +571,11 @@
   object-fit: cover;
   object-position: 50% 30%;
 }
+
+/* Leap-2 crew cover (team lineup): on narrow screens keep LEAP-One and the crew around it in frame
+   instead of the shared crew-hero framing, which is tuned for the /team photo. */
+@media (max-width: 820px) {
+  .crew-hero--leap-2 > img {
+    object-position: 46% center;
+  }
+}

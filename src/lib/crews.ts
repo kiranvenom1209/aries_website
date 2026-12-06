@@ -171,8 +171,8 @@ const LEAP_2_BADGE = '/media/leap-2-mission-badge.png'
  */
 // image: a portrait prepared from the team's photo (cropped 4:5, metadata stripped), e.g. /media/leap2-crew-<slug>.jpg.
 const crewMember = (name: string, slug: string, image?: string): CrewEntry => ({ image, name, role: 'Crew member', slug })
-const VISHNU = crewMember('Vishnu Vardhan Muniganti', 'vishnu-vardhan-muniganti')
-const ANUSHKA = crewMember('Anushka Rajoria', 'anushka-rajoria')
+const VISHNU = crewMember('Vishnu Vardhan Muniganti', 'vishnu-vardhan-muniganti', '/media/leap2-crew-vishnu-vardhan-muniganti.jpg')
+const ANUSHKA = crewMember('Anushka Rajoria', 'anushka-rajoria', '/media/leap2-crew-anushka-rajoria.jpg')
 
 export const leapTwoCrew: Crew = {
   commander: { label: 'Leap-2 PROJECT COMMANDER', role: 'Team Lead Leap-2', slug: COMMANDER_SLUG },
@@ -212,7 +212,7 @@ export const leapTwoCrew: Crew = {
         crewMember('Kingshuk Maji', 'kingshuk-maji', '/media/leap2-crew-kingshuk-maji.jpg'),
         crewMember('Vedant Vinayak Sapre', 'vedant-vinayak-sapre'),
         crewMember('Nimish Naik', 'nimish-naik'),
-        crewMember('Ajay Thapaliya', 'ajay-thapaliya'),
+        crewMember('Ajay Thapaliya', 'ajay-thapaliya', '/media/leap2-crew-ajay-thapaliya.jpg'),
         VISHNU,
         { role: 'Electrical & Power Systems Engineer', slug: 'yash-lohar' },
         { role: 'Electrical & Teleoperation Engineer', slug: 'mohammad-abdulaziz' },
