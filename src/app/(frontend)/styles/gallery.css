@@ -334,3 +334,24 @@ body:has(.gallery-modal[open]) {
     transition: none;
   }
 }
+
+/* Long chapters open on their picks; "Show all" reveals the rest in place. */
+.gallery-chapter__more {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.gallery-chapter__more svg {
+  transform: rotate(90deg);
+  transition: transform 200ms ease;
+}
+
+.gallery-chapter__more[aria-expanded="true"] svg {
+  transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-chapter__more svg {
+    transition: none;
+  }
+}

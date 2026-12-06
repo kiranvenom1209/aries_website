@@ -23,7 +23,77 @@ export type GalleryChapter = {
   group: GalleryGroup
   heading: string
   intro: string
+  /** How many photos the chapter shows before "Show all" (default GALLERY_PREVIEW). */
+  preview?: number
   short: string
+}
+
+/** Photos a chapter shows before its "Show all" button. Chapters only a little longer show everything. */
+export const GALLERY_PREVIEW = 8
+/** A chapter collapses only when this many or more photos would be hidden; "Show 1 more" helps nobody. */
+const GALLERY_MIN_HIDDEN = 3
+
+/** Whether a chapter of `total` photos opens collapsed, and how many it shows then. */
+export const galleryPreviewCount = (chapter: GalleryChapter, total: number) => {
+  const preview = chapter.preview ?? GALLERY_PREVIEW
+  return total - preview >= GALLERY_MIN_HIDDEN ? preview : total
+}
+
+/**
+ * The picks each chapter leads with, in this order, by file name without extension. Matches curated files
+ * and CMS uploads alike (a CMS copy saved as `name-1.jpg` still matches `name`). Photos not listed keep
+ * their newest-first order after the picks. Chosen 2026-12-06 for the ERC chapter, the only long one.
+ */
+export const FEATURED_GALLERY_PHOTOS = [
+  'erc-2026-finals-33-team-with-leap-one-and-flags',
+  'erc-2026-finals-17-leap-one-climbs-rocky-slope',
+  'erc-2026-finals-10-control-station-pit-tent',
+  'erc-2026-finals-21-gripper-on-maintenance-panel',
+  'erc-2026-finals-18-arm-extended-solar-stand',
+  'erc-2026-finals-30-quadcopter-marker-sheet',
+  'erc-2026-finals-31-presentation-lecture-hall',
+  'erc-2026-finals-37-with-the-japanese-team',
+]
+
+/** File name without folder, query, extension or case: the identity of a gallery photo across sources. */
+export const galleryStem = (src: string) => {
+  const file = (src.split('?')[0].split('/').pop() ?? src).toLowerCase()
+  let name = file
+  try {
+    name = decodeURIComponent(file)
+  } catch {
+    // keep the raw name
+  }
+  return name.replace(/\.[a-z0-9]+$/, '')
+}
+
+/** The stem without Payload's duplicate-upload suffix (`name-1` → `name`). */
+export const galleryStemWithoutCopySuffix = (stem: string) => stem.replace(/-\d+$/, '')
+
+const featuredRank = (image: GalleryImage) => {
+  const stem = galleryStem(image.src)
+  const rank = FEATURED_GALLERY_PHOTOS.indexOf(stem)
+  return rank >= 0 ? rank : FEATURED_GALLERY_PHOTOS.indexOf(galleryStemWithoutCopySuffix(stem))
+}
+
+/**
+ * The gallery page's reading order: chapter by chapter, each chapter's picks first, then the rest in
+ * their original newest-first order. The page and its lightbox both follow this order. The homepage rail
+ * keeps using the original list, so its first six photos do not change.
+ */
+export function orderGalleryImages(images: GalleryImage[]): GalleryImage[] {
+  const chapterRank = (image: GalleryImage) => {
+    const rank = galleryChapters.findIndex((chapter) => chapter.group === (image.group ?? 'archive'))
+    return rank >= 0 ? rank : galleryChapters.length
+  }
+  return images
+    .map((image, index) => ({ chapter: chapterRank(image), featured: featuredRank(image), image, index }))
+    .sort((a, b) =>
+      a.chapter - b.chapter ||
+      (a.featured < 0 ? Infinity : a.featured) - (b.featured < 0 ? Infinity : b.featured) ||
+      a.index - b.index,
+    )
+    .map(({ image }) => image)
 }
 
 /**

@@ -1,9 +1,16 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
-import { authoritativeGalleryImages, galleryImagePosition, groupGalleryImages, type GalleryImage } from '@/lib/gallery'
+import {
+  authoritativeGalleryImages,
+  galleryImagePosition,
+  galleryPreviewCount,
+  groupGalleryImages,
+  orderGalleryImages,
+  type GalleryImage,
+} from '@/lib/gallery'
 
 import { ArrowIcon, CloseIcon, ExpandIcon } from './Icons'
 
@@ -28,10 +35,33 @@ export function GalleryRail({
   const [active, setActive] = useState<number | null>(null)
   const [modal, setModal] = useState<number | null>(null)
   const [currentChapter, setCurrentChapter] = useState<string | null>(null)
+  // Chapters the visitor opened with "Show all"; the rest show their picks only.
+  const [openChapters, setOpenChapters] = useState<ReadonlySet<string>>(() => new Set())
   const sourceImages = suppliedImages ?? authoritativeGalleryImages
-  const images = expanded ? sourceImages : sourceImages.slice(0, 6)
+  // The full page reads chapter by chapter with each chapter's picks first; the homepage rail keeps the
+  // original order so its first six photos stay the same.
+  const images = useMemo(
+    () => (expanded ? orderGalleryImages(sourceImages) : sourceImages.slice(0, 6)),
+    [expanded, sourceImages],
+  )
   const count = images.length
   const chapters = expanded ? groupGalleryImages(images) : null
+
+  const toggleChapter = (group: string, sectionId: string) => {
+    const closing = openChapters.has(group)
+    setOpenChapters((current) => {
+      const next = new Set(current)
+      if (next.has(group)) next.delete(group)
+      else next.add(group)
+      return next
+    })
+    // Collapsing removes everything above the button; bring the chapter back into view instead of
+    // leaving the visitor somewhere in the next one.
+    if (closing) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    }
+  }
 
   // The native dialog owns focus trapping and Escape. Focus goes back to the
   // tile that opened the lightbox once the dialog has actually closed; while
@@ -151,25 +181,45 @@ export function GalleryRail({
             <span className="gallery-chapters__count"><b>{pad(count)}</b> frames · newest first</span>
           </nav>
           {chapters.map(({ chapter, indexes }) => {
+            const sectionId = `gallery-${chapter.group}`
+            const previewCount = galleryPreviewCount(chapter, indexes.length)
+            const collapsible = previewCount < indexes.length
+            const open = openChapters.has(chapter.group)
+            // Hidden photos are not rendered at all, so they cost nothing until asked for; the lightbox
+            // still steps through every photo.
+            const shown = collapsible && !open ? indexes.slice(0, previewCount) : indexes
             // Two-frame chapters render as one clean pair; longer ones open on a
             // full-width lead and close on a full row.
-            const promote = indexes.length > 2
+            const promote = shown.length > 2
+            const gridId = `${sectionId}-photos`
             return (
-              <section className="gallery-chapter" id={`gallery-${chapter.group}`} key={chapter.group}>
+              <section className="gallery-chapter" id={sectionId} key={chapter.group}>
                 <header className="gallery-chapter__header">
                   <span className="hero__eyebrow">{chapter.eyebrow}</span>
                   <h2>{chapter.heading}</h2>
                   <p>{chapter.intro}</p>
                 </header>
-                <div className="gallery-rail gallery-rail--grid">
-                  {indexes.map((index, position) =>
+                <div className="gallery-rail gallery-rail--grid" id={gridId}>
+                  {shown.map((index, position) =>
                     renderTile(
                       images[index],
                       index,
-                      promote && (position === 0 || (position === indexes.length - 1 && indexes.length % 2 === 0)),
+                      promote && (position === 0 || (position === shown.length - 1 && shown.length % 2 === 0)),
                     ),
                   )}
                 </div>
+                {collapsible ? (
+                  <button
+                    aria-controls={gridId}
+                    aria-expanded={open}
+                    className="button button--outline gallery-chapter__more"
+                    onClick={() => toggleChapter(chapter.group, sectionId)}
+                    type="button"
+                  >
+                    {open ? 'Show fewer photos' : `Show all ${indexes.length} photos`}
+                    <ArrowIcon />
+                  </button>
+                ) : null}
               </section>
             )
           })}

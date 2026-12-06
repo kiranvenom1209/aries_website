@@ -1,21 +1,17 @@
 import 'server-only'
 
-import { authoritativeGalleryImages, type GalleryGroup, type GalleryImage } from './gallery'
+import {
+  authoritativeGalleryImages,
+  galleryStem,
+  galleryStemWithoutCopySuffix,
+  type GalleryGroup,
+  type GalleryImage,
+} from './gallery'
 
 type UnknownRecord = Record<string, unknown>
 
 const isRecord = (value: unknown): value is UnknownRecord =>
   typeof value === 'object' && value !== null
-
-const mediaKey = (src: string) => {
-  try {
-    return decodeURIComponent(
-      new URL(src, 'https://hsmaries.space').pathname.split('/').pop() ?? src,
-    ).toLowerCase()
-  } catch {
-    return src.toLowerCase()
-  }
-}
 
 /**
  * Maps a CMS gallery document title to a chapter. Anything that does not name
@@ -45,7 +41,8 @@ const galleryMedia = (value: unknown, fallbackAlt: string, group: GalleryGroup):
 }
 
 export async function getGalleryImages(): Promise<GalleryImage[]> {
-  const merged = new Map(authoritativeGalleryImages.map((image) => [mediaKey(image.src), image]))
+  // Keyed by file name without extension, so a CMS copy (`.jpeg` vs `.jpg`) is recognised as the same photo.
+  const merged = new Map(authoritativeGalleryImages.map((image) => [galleryStem(image.src), image]))
 
   try {
     const [{ getPayload }, configModule] = await Promise.all([
@@ -70,7 +67,11 @@ export async function getGalleryImages(): Promise<GalleryImage[]> {
       for (const item of items) {
         const media = galleryMedia(item, fallbackAlt, group)
         if (!media) continue
-        const key = mediaKey(media.src)
+        const stem = galleryStem(media.src)
+        // Payload saves a re-uploaded file as `name-1.jpg`; such a copy of a curated photo is the same photo,
+        // not a new one. Only matched against existing entries, so distinct `x-1`/`x-2` files stay separate.
+        const original = galleryStemWithoutCopySuffix(stem)
+        const key = !merged.has(stem) && original !== stem && merged.has(original) ? original : stem
         // A CMS copy of a curated photo keeps the chapter it was filed under.
         const curated = merged.get(key)
         merged.set(key, curated?.group ? { ...media, group: curated.group } : media)
