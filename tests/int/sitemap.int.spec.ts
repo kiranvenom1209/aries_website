@@ -50,8 +50,10 @@ describe('Sitemap migration compatibility', () => {
     const profiles = parse(await (await teamSitemap()).text())
     const profileUrls = locations(profiles)
     const combined = [...pageUrls, ...postUrls, ...profileUrls]
-    expect(pageUrls).toHaveLength(15)
+    expect(pageUrls).toHaveLength(17)
     expect(pageUrls).toEqual(expect.arrayContaining(['https://hsmaries.space/impressum', 'https://hsmaries.space/datenschutz']))
+    // Crew pages live under /team/ but are pages, not profiles.
+    expect(pageUrls).toEqual(expect.arrayContaining(['https://hsmaries.space/team/leap-one', 'https://hsmaries.space/team/leap-2']))
     expect(profileUrls).toEqual(['https://hsmaries.space/team/public-engineer', 'https://hsmaries.space/team/former-engineer'])
     const profileEntries = [...profiles.querySelectorAll('url')]
     expect(profileEntries[0].querySelector('lastmod')?.textContent).toBe('2026-09-14T00:00:00.000Z')

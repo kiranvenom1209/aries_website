@@ -72,3 +72,6 @@ node_modules/
 
 # Raw ERC 2026 event photos/videos extracted from Google Drive zips (never commit)
 /erc-2026/
+
+# Raw crew photos as supplied (EXIF/GPS, HEIC). The site uses the processed public/media/leap2-crew-*.jpg copies.
+public/media/leap02crew/

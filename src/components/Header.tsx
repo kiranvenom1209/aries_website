@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from 'react'
 import { BrandLogo } from './BrandLogo'
 
 type NavItem = {
-  children?: Array<{ detail: string; href: string; label: string }>
+  /** exact: current only on this path itself, not on its sub-pages (for an overview child that shares the group's href). */
+  children?: Array<{ detail: string; exact?: boolean; href: string; label: string }>
   href: string
   label: string
 }
@@ -22,7 +23,15 @@ const navigation: NavItem[] = [
     href: '/leap-one',
     label: 'LEAP Rovers',
   },
-  { href: '/team', label: 'Team' },
+  {
+    children: [
+      { detail: 'Advisors, mentors and alumni', exact: true, href: '/team', label: 'Crew overview' },
+      { detail: 'Project 01 · ERC 2026 finals crew', href: '/team/leap-one', label: 'LEAP-One crew' },
+      { detail: 'Project 02 · crew forming', href: '/team/leap-2', label: 'Leap-2 crew' },
+    ],
+    href: '/team',
+    label: 'Team',
+  },
   { href: '/news', label: 'News' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/contact', label: 'Contact' },
@@ -33,21 +42,23 @@ const SCROLLED_AT = 72
 export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const [groupOpen, setGroupOpen] = useState(false)
+  // Disclosure state per nav group, keyed by the group's href; at most one group is open at a time.
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
   // Keyboard disclosure: focus reveals the menu via :focus-within; Escape dismisses it until focus leaves.
-  const [groupFocus, setGroupFocus] = useState(false)
-  const [groupDismissed, setGroupDismissed] = useState(false)
+  const [focusGroup, setFocusGroup] = useState<string | null>(null)
+  const [dismissedGroup, setDismissedGroup] = useState<string | null>(null)
+  const groupOpen = openGroup !== null
   const [scrolled, setScrolled] = useState(false)
   const [readout, setReadout] = useState('')
-  const groupRef = useRef<HTMLDivElement>(null)
+  const groupRefs = useRef(new Map<string, HTMLDivElement>())
   const navRef = useRef<HTMLElement>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setOpen(false)
-    setGroupOpen(false)
-    setGroupDismissed(false)
+    setOpenGroup(null)
+    setDismissedGroup(null)
   }, [pathname])
 
   // Open drawer: lock the viewport (html class, since body overflow no longer propagates once the
@@ -147,10 +158,10 @@ export function Header() {
         setOpen(false)
         toggleRef.current?.focus()
       }
-      setGroupOpen(false)
+      setOpenGroup(null)
     }
     const onPointerDown = (event: PointerEvent) => {
-      if (groupOpen && !groupRef.current?.contains(event.target as Node)) setGroupOpen(false)
+      if (openGroup && !groupRefs.current.get(openGroup)?.contains(event.target as Node)) setOpenGroup(null)
     }
 
     window.addEventListener('keydown', onKey)
@@ -159,7 +170,7 @@ export function Header() {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('pointerdown', onPointerDown)
     }
-  }, [groupOpen, open])
+  }, [groupOpen, open, openGroup])
 
   // Opening the drawer moves focus to the first nav link so the keyboard follows the menu.
   useEffect(() => {
@@ -176,9 +187,9 @@ export function Header() {
 
   const closeNavigation = () => {
     setOpen(false)
-    setGroupOpen(false)
-    setGroupFocus(false)
-    setGroupDismissed(false)
+    setOpenGroup(null)
+    setFocusGroup(null)
+    setDismissedGroup(null)
   }
 
   return (
@@ -204,31 +215,39 @@ export function Header() {
         {navigation.map((item) => {
           const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
           if (item.children) {
-            const groupActive = item.children.some((child) => isActive(child.href))
+            const key = item.href
+            const thisOpen = openGroup === key
+            const thisDismissed = dismissedGroup === key
+            const childCurrent = (child: { exact?: boolean; href: string }) =>
+              child.exact ? pathname === child.href : isActive(child.href)
+            const groupActive = isActive(item.href) || item.children.some((child) => isActive(child.href))
             return (
               <div
-                className={['site-nav__group', groupOpen ? 'is-open' : '', groupDismissed ? 'is-dismissed' : '']
+                className={['site-nav__group', thisOpen ? 'is-open' : '', thisDismissed ? 'is-dismissed' : '']
                   .filter(Boolean)
                   .join(' ')}
-                key={item.href}
+                key={key}
                 onBlur={(event) => {
-                  if (groupRef.current?.contains(event.relatedTarget as Node)) return
-                  setGroupFocus(false)
-                  setGroupDismissed(false)
+                  if (groupRefs.current.get(key)?.contains(event.relatedTarget as Node)) return
+                  setFocusGroup((current) => (current === key ? null : current))
+                  setDismissedGroup((current) => (current === key ? null : current))
                 }}
-                onFocus={() => setGroupFocus(true)}
+                onFocus={() => setFocusGroup(key)}
                 onKeyDown={(event) => {
                   // Escape hides the keyboard-revealed menu and returns focus to the trigger; the
                   // drawer path is handled by the window listener above.
                   if (event.key !== 'Escape' || open) return
-                  setGroupOpen(false)
-                  setGroupDismissed(true)
-                  groupRef.current?.querySelector<HTMLElement>('a')?.focus()
+                  setOpenGroup(null)
+                  setDismissedGroup(key)
+                  groupRefs.current.get(key)?.querySelector<HTMLElement>('a')?.focus()
                 }}
-                ref={groupRef}
+                ref={(element) => {
+                  if (element) groupRefs.current.set(key, element)
+                  else groupRefs.current.delete(key)
+                }}
               >
                 <Link
-                  aria-expanded={open ? undefined : groupOpen || (groupFocus && !groupDismissed)}
+                  aria-expanded={open ? undefined : thisOpen || (focusGroup === key && !thisDismissed)}
                   data-active={groupActive || undefined}
                   href={item.href}
                   onClick={(event) => {
@@ -237,9 +256,9 @@ export function Header() {
                       return
                     }
                     // Pointers without hover (touch laptops, tablets) get a tap-to-open disclosure.
-                    if (!groupOpen && window.matchMedia('(hover: none)').matches && !open) {
+                    if (!thisOpen && window.matchMedia('(hover: none)').matches && !open) {
                       event.preventDefault()
-                      setGroupOpen(true)
+                      setOpenGroup(key)
                     }
                   }}
                 >
@@ -248,7 +267,7 @@ export function Header() {
                 </Link>
                 <div aria-label={`${item.label} pages`} className="site-nav__menu" role="group">
                   {item.children.map((child) => (
-                    <Link aria-current={isActive(child.href) ? 'page' : undefined} href={child.href} key={child.href} onClick={closeNavigation}>
+                    <Link aria-current={childCurrent(child) ? 'page' : undefined} href={child.href} key={child.href} onClick={closeNavigation}>
                       <strong>{child.label}</strong>
                       <small>{child.detail}</small>
                     </Link>

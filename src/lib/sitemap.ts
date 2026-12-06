@@ -36,6 +36,8 @@ export async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     '/impressum': LEGAL_UPDATED,
     '/news': lastPublished,
     '/team': lastTeamUpdate,
+    '/team/leap-one': lastTeamUpdate,
+    '/team/leap-2': lastTeamUpdate,
   }
   const staticRoutes: MetadataRoute.Sitemap = SITE_PAGES.map((page) => ({
     url: absoluteUrl(page.path),
@@ -89,8 +91,10 @@ export function xmlResponse(xml: string): Response {
 export async function sectionSitemapResponse(section: 'pages' | 'posts'): Promise<Response> {
   const entries = await getSitemapEntries()
   const newsPrefix = absoluteUrl('/news/')
-  const teamPrefix = absoluteUrl('/team/')
+  // Pages are the registered static routes, not "everything outside /team/": crew pages such as
+  // /team/leap-one live under /team/ but are pages, while profiles go to the team sitemap.
+  const pageUrls = new Set(SITE_PAGES.map((page) => absoluteUrl(page.path)))
   return xmlResponse(sitemapXml(entries.filter((entry) => section === 'posts'
     ? entry.url.startsWith(newsPrefix)
-    : !entry.url.startsWith(newsPrefix) && !entry.url.startsWith(teamPrefix))))
+    : pageUrls.has(entry.url))))
 }

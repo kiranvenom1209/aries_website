@@ -67,7 +67,22 @@ test.describe('Frontend', () => {
     await expect(heading).toContainText('no passengers.')
     await expect(page.locator('.principal-advisors')).toBeVisible()
     await expect(page.locator('.mentor-council')).toBeVisible()
-    await expect(page.locator('.department-manifest').first()).toBeVisible()
+    await expect(page.locator('.rover-crew-card')).toHaveCount(2)
+  })
+
+  test('LEAP-One crew page lists project command and all eight departments', async ({ page }) => {
+    await page.goto('http://localhost:3000/team/leap-one')
+    await expect(page.locator('h1').first()).toContainText('LEAP-One')
+    await expect(page.locator('#project-command')).toBeVisible()
+    await expect(page.locator('.department-manifest')).toHaveCount(8)
+  })
+
+  test('Leap-2 crew page lists its seven departments', async ({ page }) => {
+    await page.goto('http://localhost:3000/team/leap-2')
+    await expect(page.locator('h1').first()).toContainText('Leap-2')
+    await expect(page.locator('#project-command')).toBeVisible()
+    await expect(page.locator('.department-manifest')).toHaveCount(7)
+    await expect(page.locator('.department-manifest .roster-person').first()).toBeVisible()
   })
 
   test('can navigate to News page and view stories', async ({ page }) => {
