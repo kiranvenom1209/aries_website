@@ -162,8 +162,7 @@ export const leapOneCrew: Crew = {
   ],
 }
 
-// The LEAP-One department patches carry "LEAP-ONE" in their artwork, so Leap-2 departments show the Leap-2
-// mission badge until Leap-2 department patches exist.
+
 const LEAP_2_BADGE = '/media/leap-2-mission-badge.png'
 
 /**
@@ -176,7 +175,7 @@ const VISHNU = crewMember('Vishnu Vardhan Muniganti', 'vishnu-vardhan-muniganti'
 const ANUSHKA = crewMember('Anushka Rajoria', 'anushka-rajoria')
 
 export const leapTwoCrew: Crew = {
-  commander: { label: 'PROJECT 02 COMMANDER', role: 'Team Lead Leap-2', slug: COMMANDER_SLUG },
+  commander: { label: 'Leap-2 PROJECT COMMANDER', role: 'Team Lead Leap-2', slug: COMMANDER_SLUG },
   path: '/team/leap-2',
   rover: 'Leap-2',
   departments: [

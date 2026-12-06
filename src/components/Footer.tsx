@@ -50,7 +50,7 @@ export function Footer() {
             <nav aria-label="Site pages" className="site-footer__nav">
               <Link href="/about">About HSM Aries</Link>
               <Link href="/leap-one">LEAP-One / Project 01</Link>
-              <Link href="/leap-2">Leap-2 / Project 02</Link>
+              <Link href="/leap-2">Leap-2</Link>
               <Link href="/team">Engineering crew</Link>
               <Link href="/news">Mission dispatches</Link>
               <Link href="/gallery">Field gallery</Link>

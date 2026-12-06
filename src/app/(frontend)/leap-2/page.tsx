@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
   image: '/media/leap-2-concept-v3.jpg',
   imageAlt: 'AI-generated design concept for the larger six-wheel Leap-2 rover',
   path: '/leap-2',
-  title: 'Leap-2 — Project 02, LEAP Rovers',
+  title: 'Leap-2 — LEAP Rovers',
 })
 
 const finalsStoryHref =
@@ -222,7 +222,7 @@ export default function LeapTwoPage() {
               height={160}
             />
             <div>
-              <p className="project-kicker">HSM ARIES / PROJECT 02</p>
+              <p className="project-kicker">HSM ARIES / Leap-2</p>
               <h3>
                 A new mission.
                 <br />

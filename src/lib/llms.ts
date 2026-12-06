@@ -19,7 +19,7 @@ const SUMMARY =
 const KEY_FACTS = [
   'Name: HSM Aries (also written HSM Aries.space); listed as "HSM ARIES" on the ERC scoreboard.',
   `Home: ${LEGAL.institution}, ${LEGAL.street}, ${LEGAL.postalCode} ${LEGAL.city}, Germany.`,
-  'Rovers: LEAP-One is Project 01, the first rover of the LEAP series and an ERC 2026 finalist. Leap-2 is Project 02 and in development; its specifications have not been published.',
+  'Rovers: LEAP-One is Project 01, the first rover of the LEAP series and an ERC 2026 finalist. Leap-2 is the second rover and in development; its specifications have not been published.',
   'ERC 2026 finals: 4–6 September 2026, AGH University, Kraków. 17th of 25 finalist teams, from 124 registered teams. 1492.25 of 3000 points — the team’s first ERC appearance, achieved without major sponsorship.',
   'Strongest results at the finals: documentation 364.25 of 400 (4th of 25) and navigation droning 265 of 300 (6th of 25), built on the joint-highest qualification score in the finals field, 239.75 of 250.',
   'Organisation: eight engineering departments of undergraduate and postgraduate students, supported by university mentors.',

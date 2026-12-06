@@ -58,7 +58,7 @@ export default function JoinPage() {
             </div>
             <div>
               <dt>Next rover</dt>
-              <dd>Leap-2 · Project 02 of the LEAP series, in development</dd>
+              <dd>Leap-2 · the second rover of the LEAP series, in development</dd>
             </div>
           </dl>
         </div>
@@ -76,7 +76,7 @@ export default function JoinPage() {
 
       <section className="conversion-form-section conversion-form-section--join" aria-labelledby="join-form-title">
         <header className="conversion-form-section__header">
-          <span className="hero__eyebrow">Crew intake // Project 02</span>
+          <span className="hero__eyebrow">Crew intake // Leap-2</span>
           <h2 id="join-form-title">Apply to<br /><em>the crew.</em></h2>
           <p>There is no perfect CV for a rover team. Tell us what interests you, what you have tried and where you want to learn.</p>
           <div className="conversion-form-section__location">

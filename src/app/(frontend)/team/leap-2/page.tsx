@@ -44,20 +44,20 @@ export default async function LeapTwoCrewPage() {
         <Image alt="Crew hands adjust the suspension linkage on LEAP-One’s aluminium chassis at the ERC 2026 finals." fetchPriority="high" fill preload sizes="100vw" src="/media/erc-2026-finals-hero-leap-2.jpg" />
         <div aria-hidden="true" className="crew-hero__shade" />
         <div className="crew-hero__copy">
-          <span>PERSONNEL / PROJECT 02</span>
+          <span>PERSONNEL / Leap-2</span>
           <h1>The crew building <em>Leap-2.</em></h1>
           <p>Leap-2, the second LEAP rover, is in development. {headcount} people across {departmentWord} departments: LEAP-One veterans who took the first rover to the ERC 2026 finals, and the new engineers joining them.</p>
         </div>
         <div className="crew-hero__ticker" aria-label="Crew summary" role="group">
           <span>CREW MANIFEST</span>
           <strong>{String(headcount).padStart(2, '0')} ON THE MANIFEST</strong>
-          <i /><strong>{String(departmentCount).padStart(2, '0')} DEPARTMENTS</strong><i /><strong>PROJECT 02 · IN DEVELOPMENT</strong>
+          <i /><strong>{String(departmentCount).padStart(2, '0')} DEPARTMENTS</strong><i /><strong>Leap-2 · IN DEVELOPMENT</strong>
         </div>
       </section>
 
       <nav aria-label="Leap-2 crew directory" className="crew-directory">
         <div className="crew-directory__intro">
-          <span>PROJECT 02 / CREW DIRECTORY</span>
+          <span>Leap-2 / CREW DIRECTORY</span>
           <p>LEAP-One veterans and new engineers.<br />A new rover and a growing crew.</p>
         </div>
         <div className="crew-directory__links">
@@ -79,7 +79,7 @@ export default async function LeapTwoCrewPage() {
       />
 
       <section className="mission-cta">
-        <span>OPEN CALL / PROJECT 02</span><h2>Your name belongs<br />on the Leap-2 manifest.</h2>
+        <span>OPEN CALL / Leap-2</span><h2>Your name belongs<br />on the Leap-2 manifest.</h2>
         <p>Code in ROS 2, machine aluminium, design high-current PCBs, run science experiments or build partner relationships—there is a mission role for you.</p>
         <div>
           <MagneticLink className="button button--solid" href="/join">Join the crew</MagneticLink>

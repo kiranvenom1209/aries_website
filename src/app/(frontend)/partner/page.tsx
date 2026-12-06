@@ -58,7 +58,7 @@ export default function PartnerPage() {
             </div>
             <div>
               <dt>Next rover</dt>
-              <dd>Leap-2 · Project 02 of the LEAP series, in development</dd>
+              <dd>Leap-2 · the second rover of the LEAP series, in development</dd>
             </div>
             <div>
               <dt>Institution</dt>

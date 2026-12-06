@@ -27,7 +27,7 @@ const BOILERPLATE = {
   en: {
     long: [
       'HSM Aries is the student space-robotics initiative of the Chair of Drive, Automation, and Robotics Technologies at Hochschule Schmalkalden in Thuringia, Germany. Undergraduate and postgraduate students from eight departments — mechanical, electrical, software and autonomy, communications, drill and manipulator, drone, science, and mission resources and outreach — design, build and field planetary rovers in the LEAP series.',
-      'LEAP-One, Project 01, is a six-wheel rocker-bogie rover with a six-axis robotic arm and a 530 mm sampling drill. At the European Rover Challenge 2026 finals at AGH University in Kraków (4–6 September 2026) it finished 17th of 25 finalist teams, from a starting field of 124 registered teams, with 1492.25 of 3000 points — 4th in documentation and 6th in navigation droning. It was the team’s first ERC appearance, achieved without major sponsorship. Leap-2, Project 02, is in development.',
+      'LEAP-One, Project 01, is a six-wheel rocker-bogie rover with a six-axis robotic arm and a 530 mm sampling drill. At the European Rover Challenge 2026 finals at AGH University in Kraków (4–6 September 2026) it finished 17th of 25 finalist teams, from a starting field of 124 registered teams, with 1492.25 of 3000 points — 4th in documentation and 6th in navigation droning. It was the team’s first ERC appearance, achieved without major sponsorship. Leap-2, the next LEAP rover, is in development.',
     ],
     short:
       'HSM Aries is the student space-robotics team of Hochschule Schmalkalden, Germany. Its first planetary rover, LEAP-One, finished 17th at the European Rover Challenge 2026 finals in Kraków — from a starting field of 124 registered teams — on the team’s first ERC appearance. Leap-2, the next rover, is in development.',
@@ -46,7 +46,7 @@ const QUICK_FACTS = [
   { label: 'ERC 2026 finals', value: '17th', note: 'of 25 finalists · 124 teams registered' },
   { label: 'Final score', value: '1492.25', note: 'of 3000 points' },
   { label: 'Departments', value: '08', note: 'student engineering teams' },
-  { label: 'Next rover', value: 'Leap-2', note: 'Project 02 · in development' },
+  { label: 'Next rover', value: 'Leap-2', note: 'In development' },
 ]
 
 const PRESS_FACTS: Array<[string, string]> = [
@@ -54,7 +54,7 @@ const PRESS_FACTS: Array<[string, string]> = [
   ['Website', SITE_URL],
   ['Home', `${LEGAL.institution}, ${LEGAL.street}, ${LEGAL.postalCode} ${LEGAL.city}, Thuringia, Germany`],
   ['Affiliation', `${LEGAL.chair}, ${LEGAL.institution}`],
-  ['Rovers', 'LEAP-One — Project 01, ERC 2026 finalist · Leap-2 — Project 02, in development'],
+  ['Rovers', 'LEAP-One — Project 01, ERC 2026 finalist · Leap-2 — in development'],
   ['Latest result', 'ERC 2026 finals, AGH University, Kraków, 4–6 September 2026 — 17th of 25 finalists, from 124 registered teams · 1492.25 of 3000 points'],
   ['Press contact', SITE_EMAIL],
   ['Photo credit', CREDIT],

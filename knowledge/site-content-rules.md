@@ -9,7 +9,8 @@ live in `GEMINI.md`; this file is the short list to check before writing copy.
 - The next rover is written exactly **`Leap-2`** — this casing, with the hyphen — in
   source, prose, eyebrows, alt text and tests. No `LEAP-2`, `Leap 2`, `Leap Two`.
 - The previous rover keeps **`LEAP-One`** (the organisers' sheet spells it `LEAPONE`).
-- The LEAP series numbering: LEAP-One is Project 01, Leap-2 is Project 02.
+- Leap-2 is never called "Project 02" (team decision, 2026-12-06): write `Leap-2`, also in
+  uppercase labels and eyebrows (e.g. `NEXT / Leap-2`). LEAP-One may still be called Project 01.
 - Team name in prose: `HSM Aries` / `HSM Aries.space`; on the ERC sheet: `HSM ARIES`.
 
 ## What is current status and what is history

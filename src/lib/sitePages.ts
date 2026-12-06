@@ -50,8 +50,8 @@ export const SITE_PAGES: SitePage[] = [
     priority: 0.9,
     section: 'Programme',
     summary:
-      'Leap-2 (Project 02), the next rover of the LEAP series, in development: the requirements it has to meet, drawn from the LEAP-One experience.',
-    title: 'Leap-2 / Project 02',
+      'Leap-2, the next rover of the LEAP series, in development: the requirements it has to meet, drawn from the LEAP-One experience.',
+    title: 'Leap-2',
   },
   {
     changeFrequency: 'monthly',

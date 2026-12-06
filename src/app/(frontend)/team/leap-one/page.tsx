@@ -100,7 +100,7 @@ export default async function LeapOneCrewPage() {
 
       <PartnersBand />
       <section className="mission-cta">
-        <span>NEXT / PROJECT 02</span><h2>The next crew is<br />building Leap-2.</h2>
+        <span>NEXT / Leap-2</span><h2>The next crew is<br />building Leap-2.</h2>
         <p>Much of the LEAP-One crew carries over to Leap-2, joined by new engineers. Meet the Leap-2 crew, or join it.</p>
         <div>
           <MagneticLink className="button button--solid" href="/team/leap-2">Meet the Leap-2 crew</MagneticLink>

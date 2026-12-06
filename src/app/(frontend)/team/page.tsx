@@ -50,7 +50,9 @@ export default async function TeamPage() {
   const bySlug = new Map(members.map((member) => [member.slug, member]))
   const principalAdvisors = PRINCIPAL_ADVISOR_SLUGS.flatMap((slug) => bySlug.get(slug) ?? [])
   const mentors = MENTOR_SLUGS.flatMap((slug) => bySlug.get(slug) ?? [])
-  const studentCount = members.filter((member) => member.discipline !== 'mentors').length
+  // Each rover's crew counted from its own roster, so the hub always agrees with the crew pages.
+  const leapOneCount = crewHeadcount(leapOneCrew, (slug) => bySlug.has(slug))
+  const leapTwoCount = crewHeadcount(leapTwoCrew, (slug) => bySlug.has(slug))
   const crewCount = (crew: typeof leapOneCrew) => crewHeadcount(crew, (slug) => bySlug.has(slug))
   const crews = [
     {
@@ -64,7 +66,7 @@ export default async function TeamPage() {
     {
       count: `${String(crewCount(leapTwoCrew)).padStart(2, '0')} on the manifest · in development`,
       crew: leapTwoCrew,
-      eyebrow: 'PROJECT 02 / IN DEVELOPMENT',
+      eyebrow: 'Leap-2 / IN DEVELOPMENT',
       image: '/media/erc-2026-finals-hero-leap-2.jpg',
       imageAlt: 'Crew hands adjust the suspension linkage on LEAP-One’s aluminium chassis at the ERC 2026 finals.',
       summary: 'LEAP-One veterans and new engineers, department by department, building the second LEAP rover.',
@@ -91,11 +93,12 @@ export default async function TeamPage() {
         <div className="crew-hero__copy">
           <span>PERSONNEL / HSM ARIES</span>
           <h1>HSM Aries has <em>no passengers.</em></h1>
-          <p>{studentCount} student engineers, 2 principal advisors and 5 mentors at Hochschule Schmalkalden. The crew took LEAP-One to the ERC 2026 finals in Kraków — 17th place from 124 registered teams, with 25 finalists and 4th in documentation — and is now building Leap-2.</p>
+          <p>The student engineers, 2 principal advisors and 5 mentors of Hochschule Schmalkalden’s rover team. A crew of {leapOneCount} took LEAP-One to the ERC 2026 finals in Kraków — 17th place from 124 registered teams, with 25 finalists and 4th in documentation — and {leapTwoCount} are now on the Leap-2 manifest.</p>
         </div>
         <div className="crew-hero__ticker" aria-label="Crew summary" role="group">
           <span>CREW MANIFEST</span>
-          <strong>{String(studentCount).padStart(2, '0')} STUDENT ENGINEERS</strong>
+          <strong>{String(leapOneCount).padStart(2, '0')} LEAP-ONE CREW</strong>
+          <i /><strong>{String(leapTwoCount).padStart(2, '0')} Leap-2 CREW</strong>
           <i /><strong>02 PRINCIPAL ADVISORS</strong><i /><strong>05 MENTORS</strong><i /><strong>08 DEPARTMENTS</strong><i /><strong>ERC 2026 FINALS · 17TH OF 25 · 1492.25 PTS</strong>
         </div>
       </section>

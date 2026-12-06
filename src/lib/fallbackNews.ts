@@ -81,7 +81,7 @@ const sourceNews: NewsStory[] = [
       "The field tasks that depend on autonomous traverse and on manipulation scored low. Traverse finished at 43 of 340, maintenance at 66 of 340 and probing at 12 of 240.",
       "LEAP-One was also over the mass allowance: −22 on a line worth up to 200 points, where nine teams scored the full 200 and no other team went negative. For a first-time team without major sponsorship, reaching the finals and taking 17th place is an achievement to be proud of. We are grateful to the partners who helped us get here. This is just the beginning: the lessons from LEAP-One are driving Leap-2 forward.",
       "The next rover: Leap-2",
-      "Leap-2 is Project 02 of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.",
+      "Leap-2 is the second rover of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.",
       "The documentation, droning and operations strengths carry over. Students who want to build the next rover, and partners who want to back it, are invited to join the next competition campaign.",
       "Thank you",
       "Our thanks go to the ERC organisers and AGH University for hosting the finals, to the other teams for three days of shared work on the Mars yard, and to Hochschule Schmalkalden, our sponsors and our supporters for carrying LEAP-One to Kraków."

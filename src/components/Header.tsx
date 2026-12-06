@@ -18,7 +18,7 @@ const navigation: NavItem[] = [
   {
     children: [
       { detail: 'Project 01 · ERC 2026 finalist', href: '/leap-one', label: 'LEAP-One' },
-      { detail: 'Project 02 · in development', href: '/leap-2', label: 'Leap-2' },
+      { detail: 'In development', href: '/leap-2', label: 'Leap-2' },
     ],
     href: '/leap-one',
     label: 'LEAP Rovers',
@@ -27,7 +27,7 @@ const navigation: NavItem[] = [
     children: [
       { detail: 'Advisors, mentors and alumni', exact: true, href: '/team', label: 'Crew overview' },
       { detail: 'Project 01 · ERC 2026 finals crew', href: '/team/leap-one', label: 'LEAP-One crew' },
-      { detail: 'Project 02 · crew forming', href: '/team/leap-2', label: 'Leap-2 crew' },
+      { detail: 'Crew forming', href: '/team/leap-2', label: 'Leap-2 crew' },
     ],
     href: '/team',
     label: 'Team',

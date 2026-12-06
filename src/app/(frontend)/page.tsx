@@ -135,7 +135,7 @@ export default async function HomePage() {
         <Link className="aries-home-hero__mission-card" href="/leap-2">
           <span>NEXT ROVER</span>
           <strong>Leap-2</strong>
-          <p>Project 02 · in development</p>
+          <p>In development</p>
           <span className="aries-home-hero__mission-card__cta">Follow the build <b aria-hidden="true">↗</b></span>
         </Link>
         <p className="aries-home-hero__credit">ERC imagery · AI cinematic treatment</p>

@@ -112,7 +112,7 @@ export default async function AboutPage() {
               HSM Aries brings mechanical engineering, electronics, autonomous software, scientific payloads and mission operations into one space robotics initiative.
             </p>
             <p>
-              LEAP-One is Project 01 in the LEAP series. From 124 registered teams, 25 qualified for the ERC 2026 finals in Kraków. We finished 17th with 1492.25 points on our first attempt, without major sponsorship. With gratitude to the partners who supported us, we see this as the beginning. Leap-2, Project 02, takes that experience forward.
+              LEAP-One is Project 01 in the LEAP series. From 124 registered teams, 25 qualified for the ERC 2026 finals in Kraków. We finished 17th with 1492.25 points on our first attempt, without major sponsorship. With gratitude to the partners who supported us, we see this as the beginning. Leap-2 takes that experience forward.
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default async function AboutPage() {
           <li className="programme-record__next">
             <span>Next rover</span>
             <strong>Leap-2</strong>
-            <p>Project 02 · in development</p>
+            <p>In development</p>
             <MagneticLink className="text-link" href="/leap-2">Explore Leap-2</MagneticLink>
           </li>
         </ol>
@@ -277,7 +277,7 @@ export default async function AboutPage() {
       <PartnersBand />
 
       <section className="mission-cta">
-        <span>Project 02 needs your discipline</span>
+        <span>Leap-2 needs your discipline</span>
         <h2>Build something<br />that leaves the classroom.</h2>
         <div>
           <MagneticLink className="button button--solid" href="/join">Join the crew</MagneticLink>

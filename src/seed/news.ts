@@ -332,7 +332,7 @@ const curatedNewsSeed: SeedNewsArticle[] = [
       { kind: 'heading', text: 'The next rover: Leap-2' },
       {
         kind: 'paragraph',
-        text: 'Leap-2 is Project 02 of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.',
+        text: 'Leap-2 is the second rover of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.',
       },
       {
         kind: 'paragraph',
