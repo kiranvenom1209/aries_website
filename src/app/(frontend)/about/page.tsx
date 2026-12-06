@@ -74,11 +74,11 @@ export default async function AboutPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About HSM Aries' }])} />
       <section className="mission-hero">
         <Image
-          alt="HSM Aries team with LEAP-One and AQUILA at Space Night"
+          alt="The HSM Aries team gathers around LEAP-One on the Mars yard at the ERC 2026 finals in Kraków."
           fill
           preload
           sizes="100vw"
-          src="/media/space-night-rover.jpg"
+          src="/media/erc-2026-finals-48-team-around-leap-one.jpg"
         />
         <div aria-hidden="true" className="mission-hero__shade" />
         <div aria-hidden="true" className="mission-hero__orbit" />

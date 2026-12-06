@@ -247,11 +247,18 @@
   }
 }
 
+/* Hero photo (the team around LEAP-One on the Mars yard, ERC 2026): enlarged 12% from its left edge so the
+   group moves right, clear of the headline; the right edge of the frame is cropped instead. */
+.mission-hero > img {
+  object-position: center 45%;
+  transform: scale(1.12);
+  transform-origin: left center;
+}
+
 @media (max-width: 820px) {
-  /* Mobile hero: the base 62% anchor lands the right-hand face half outside the frame;
-     56% keeps every face in the clear right third whole. */
+  /* Mobile hero: 62% keeps the smiling faces in the right third, beside the stacked copy. */
   .mission-hero > img {
-    object-position: 56% center;
+    object-position: 62% center;
   }
 
   /* Mobile hero flows: copy and readout stack instead of being pinned to both ends. */
