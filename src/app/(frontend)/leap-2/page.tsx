@@ -57,14 +57,14 @@ const tradeStudies = [
     score: '66',
     max: '/ 340',
     happened:
-      'On the rain day the arm ran wrapped in protective plastic under an umbrella. The maintenance task scored 66 of 340.',
+      'The gripper worked the switches on the maintenance panel; on the rain day the arm ran wrapped in protective plastic under an umbrella. The maintenance task scored 66 of 340.',
     requirement:
       'Carry a manipulator that can be serviced in the pit and operated on the panel, rain included.',
     photo: {
-      alt: 'On the rain day LEAP-One works the rocky terrain under an umbrella with its arm wrapped in protective plastic.',
-      position: '50% 66%',
-      positionNarrow: '50% 64%',
-      src: '/media/erc-2026-finals-22-rain-day-umbrella.jpg',
+      alt: 'LEAP-One’s gripper operates the switches on the ERC maintenance panel.',
+      position: '50% 40%',
+      positionNarrow: '50% 40%',
+      src: '/media/erc-2026-finals-21-gripper-on-maintenance-panel.jpg',
     },
   },
   {
@@ -88,13 +88,13 @@ const tradeStudies = [
     score: '12',
     max: '/ 240',
     happened:
-      'The gripper worked the switches on the maintenance panel, but the probing task closed at 12 of 240 — the lowest task score on the sheet.',
+      'The probing task closed at 12 of 240 — the lowest task score on the sheet.',
     requirement: 'Run a probing workflow that is rehearsed before the field, not improvised in it.',
     photo: {
-      alt: 'LEAP-One’s gripper operates the switches on the ERC maintenance panel.',
-      position: '50% 40%',
-      positionNarrow: '50% 40%',
-      src: '/media/erc-2026-finals-21-gripper-on-maintenance-panel.jpg',
+      alt: 'LEAP-One drives across the gravel of the Mars yard with its arm and gripper raised.',
+      position: '50% 50%',
+      positionNarrow: '50% 85%',
+      src: '/media/erc-2026-finals-54-leap-one-probing-arm.jpg',
     },
   },
 ]
