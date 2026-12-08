@@ -47,7 +47,7 @@ export default async function LeapOneCrewPage() {
         <div className="crew-hero__copy">
           <span>PERSONNEL / LEAP-ONE · PROJECT 01</span>
           <h1>The crew that took <em>LEAP-One to Kraków.</em></h1>
-          <p>{crew.length} student engineers across eight departments built LEAP-One and took it to the ERC 2026 finals in Kraków — 17th place from 124 registered teams, with 25 finalists and 4th in documentation.</p>
+          <p>{crew.length} student engineers across eight departments built LEAP-One and took it to the ERC 2026 finals in Kraków — 1st of 124 teams in qualification, 17th of 25 in the finals and 4th in documentation.</p>
         </div>
         <div className="crew-hero__ticker" aria-label="Crew summary" role="group">
           <span>CREW MANIFEST</span>

@@ -57,9 +57,9 @@ const sourceNews: NewsStory[] = [
   },
   {
     "slug": "mission-complete-hsm-aries-space-finishes-17th-of-25-at-the-erc-2026-finals-in-krakow",
-    "title": "Our first leap: 17th place from a starting field of 124 teams",
-    "excerpt": "On our first ERC appearance, HSM Aries finished 17th in the 25-team finals, from 124 registered teams worldwide. Built without major sponsorship, LEAP-One earned 1492.25 points. A proud beginning — and the experience driving Leap-2 forward.",
-    "seoDescription": "ERC 2026 finals, AGH Kraków: HSM Aries.space finished 17th in the 25-team finals, from a starting field of 124 registered teams, with 1492.25 of 3000 points — 4th in documentation, 6th in navigation droning. The full scoreboard and what it sets for Leap-2.",
+    "title": "Our first leap: 1st in qualification, 17th of 25 in the ERC 2026 finals",
+    "excerpt": "On our first ERC appearance, HSM Aries qualified 1st of 124 registered teams and finished 17th in the 25-team finals. Built without major sponsorship, LEAP-One earned 1492.25 points. A proud beginning — and the experience driving Leap-2 forward.",
+    "seoDescription": "ERC 2026, AGH Kraków: HSM Aries.space qualified 1st of 124 registered teams (239.75 of 250) and finished 17th in the 25-team finals with 1492.25 of 3000 points — 4th in documentation, 6th in navigation droning. The full scoreboard and what it sets for Leap-2.",
     "publishedAt": "2026-09-11T12:00:00.000Z",
     "category": "Competition",
     "image": "/media/erc-2026-finals-15-leap-one-mars-yard-arm-raised.jpg",
@@ -88,7 +88,7 @@ const sourceNews: NewsStory[] = [
       { "alt": "The team poses with the Japanese team, both flags side by side and LEAP-One behind them.", "url": "/media/erc-2026-finals-37-with-the-japanese-team.jpg", "caption": "The team poses with the Japanese team, both flags side by side and LEAP-One behind them." }
     ],
     "body": [
-      "Kraków, Poland — LEAP-One competed in the European Rover Challenge 2026 on-site finals, held 4–6 September 2026 at AGH University. From 124 registered teams worldwide, 25 qualified for the finals. HSM Aries.space finished 17th with 1492.25 of 3000 points.",
+      "Kraków, Poland — LEAP-One competed in the European Rover Challenge 2026 on-site finals, held 4–6 September 2026 at AGH University. HSM Aries.space had qualified 1st of 124 registered teams; 25 teams reached the finals. HSM Aries.space finished 17th with 1492.25 of 3000 points.",
       "The scoreboard",
       "Documentation was the strongest line: 364.25 of 400 points and 4th of 25. It was built on the joint-highest qualification score in the finals field, 239.75 of 250, and a final report of 124.5 of 150.",
       "Navigation droning scored 265 of 300, 6th of 25. Presentation scored 229 of 300 and AstroBio 215 of 300.",

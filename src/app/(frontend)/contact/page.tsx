@@ -5,6 +5,9 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { SiteForm } from '@/components/SiteForm'
+import { TEAM_CONTACT } from '@/lib/contact'
+import { leapTwoCrew } from '@/lib/crews'
+import { ERC_FINALS_STAT, ERC_QUALIFICATION_STAT, ERC_RESULT_LINE } from '@/lib/ercResult'
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '@/lib/seo'
 
 const DESCRIPTION =
@@ -54,8 +57,9 @@ export default function ContactPage() {
           <h1>Start with a<br /><em>clear signal.</em></h1>
           <p className="conversion-hero__summary">Partnership, recruitment or a general enquiry: pick the route and it reaches the right lead.</p>
           <div className="conversion-hero__metrics" aria-label="Contact facts">
-            <span><strong>08</strong>departments</span>
-            <span><strong>17/124</strong>Place / registered teams · 25 finalists</span>
+            <span><strong>{String(leapTwoCrew.departments.length).padStart(2, '0')}</strong>Leap-2 departments</span>
+            <span><strong>{ERC_QUALIFICATION_STAT.value}</strong>{ERC_QUALIFICATION_STAT.label} · ERC 2026</span>
+            <span><strong>{ERC_FINALS_STAT.value}</strong>{ERC_FINALS_STAT.label} · ERC 2026</span>
             <span><strong>Leap-2</strong>in development</span>
           </div>
         </div>
@@ -96,11 +100,19 @@ export default function ContactPage() {
             </div>
             <div>
               <dt>Last mission</dt>
-              <dd>LEAP-One · ERC 2026 finals · 17th place · 124 teams entered · 1492.25 pts</dd>
+              <dd>LEAP-One · {ERC_RESULT_LINE}</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>{TEAM_CONTACT.name} · {TEAM_CONTACT.role}<br />{TEAM_CONTACT.replyPromise}</dd>
             </div>
             <div>
               <dt>Email</dt>
-              <dd><a href="mailto:hsmariesleapone@gmail.com">hsmariesleapone@gmail.com</a></dd>
+              <dd><a href={`mailto:${TEAM_CONTACT.email}`}>{TEAM_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={TEAM_CONTACT.phoneHref}>{TEAM_CONTACT.phone}</a></dd>
             </div>
             <div>
               <dt>Address</dt>

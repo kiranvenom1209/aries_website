@@ -10,6 +10,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { PartnersBand } from '@/components/PartnersBand'
 import { MENTOR_SLUGS, PRINCIPAL_ADVISOR_SLUGS, crewHeadcount, crewSlugs, leapTwoCrew } from '@/lib/crews'
+import { ERC_FINALS_STAT, ERC_QUALIFICATION_STAT } from '@/lib/ercResult'
 import { getTeam } from '@/lib/team'
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '@/lib/seo'
 
@@ -28,8 +29,8 @@ export const metadata: Metadata = pageMetadata({
 
 const programmeRecord = [
   { label: 'Project 01', value: 'LEAP-One', note: 'First rover of the LEAP series.' },
-  { label: 'ERC 2026 finals', value: '4–6 Sep', note: 'AGH Kraków, 25 finalist teams.' },
-  { label: 'Place / registered teams', value: '17/124', note: '25 finalists · 1492.25 of 3000 points.' },
+  { label: 'Qualification', value: '1st/124', note: '239.75 of 250 points, June 2026.' },
+  { label: 'Finals', value: '17th/25', note: 'AGH Kraków, 4–6 Sep · 1492.25 of 3000 points.' },
   { label: 'Documentation', value: '4th', note: '364.25 of 400 points.' },
   { label: 'Navigation droning', value: '6th', note: '265 of 300 points.' },
 ]
@@ -52,7 +53,7 @@ const principles = [
   },
   {
     code: '04',
-    title: 'One team across eight departments',
+    title: 'One team across seven departments',
     copy: 'Undergraduate and postgraduate students from mechanical, electrical, software and science backgrounds share one lab, one rover and one deadline.',
   },
 ]
@@ -103,7 +104,8 @@ export default async function AboutPage() {
         <div className="mission-hero__readout" aria-label="Mission team facts">
           <div><strong>{String(crewAndAdvisors).padStart(2, '0')}</strong><span>Leap-2 crew + advisors</span></div>
           <div><strong>{String(leapTwoCrew.departments.length).padStart(2, '0')}</strong><span>Leap-2 departments</span></div>
-          <div><strong>17/124</strong><span>Place / registered teams · 25 finalists</span></div>
+          <div><strong>{ERC_QUALIFICATION_STAT.value}</strong><span>{ERC_QUALIFICATION_STAT.label} · ERC 2026</span></div>
+          <div><strong>{ERC_FINALS_STAT.value}</strong><span>{ERC_FINALS_STAT.label} · ERC 2026</span></div>
         </div>
       </section>
 
@@ -119,7 +121,7 @@ export default async function AboutPage() {
               HSM Aries brings mechanical engineering, electronics, autonomous software, scientific payloads and mission operations into one space robotics initiative.
             </p>
             <p>
-              LEAP-One is Project 01 in the LEAP series. From 124 registered teams, 25 qualified for the ERC 2026 finals in Kraków. We finished 17th with 1492.25 points on our first attempt, without major sponsorship. With gratitude to the partners who supported us, we see this as the beginning. Leap-2 takes that experience forward.
+              LEAP-One is Project 01 in the LEAP series. It qualified 1st of 124 registered teams for ERC 2026 and finished 17th of 25 in the finals in Kraków with 1492.25 points, on our first attempt and without major sponsorship. With gratitude to the partners who supported us, we see this as the beginning. Leap-2 takes that experience forward.
             </p>
           </div>
         </div>

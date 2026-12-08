@@ -93,7 +93,7 @@ export default async function TeamPage() {
         <div className="crew-hero__copy">
           <span>PERSONNEL / HSM ARIES</span>
           <h1>HSM Aries has <em>no passengers.</em></h1>
-          <p>The student engineers, 2 principal advisors and 5 mentors of Hochschule Schmalkalden’s rover team. A crew of {leapOneCount} took LEAP-One to the ERC 2026 finals in Kraków — 17th place from 124 registered teams, with 25 finalists and 4th in documentation — and {leapTwoCount} are now on the Leap-2 manifest.</p>
+          <p>The student engineers, 2 principal advisors and 5 mentors of Hochschule Schmalkalden’s rover team. A crew of {leapOneCount} took LEAP-One to the ERC 2026 finals in Kraków — 1st of 124 teams in qualification, 17th of 25 in the finals and 4th in documentation — and {leapTwoCount} are now on the Leap-2 manifest.</p>
         </div>
         <div className="crew-hero__ticker" aria-label="Crew summary" role="group">
           <span>CREW MANIFEST</span>

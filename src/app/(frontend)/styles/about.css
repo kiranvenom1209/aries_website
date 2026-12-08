@@ -355,3 +355,20 @@
     letter-spacing: 0.08em;
   }
 }
+
+/* Hero readout holds four facts since 2026-12-08: qualification and finals are stated separately. */
+.mission-hero__readout {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (min-width: 1101px) {
+  .mission-hero__readout {
+    width: min(820px, 60vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-hero__readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

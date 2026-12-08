@@ -18,7 +18,7 @@ export function Footer() {
             <div className="site-footer__status">
               <span className="status-dot" />
               <span>
-                ERC 2026 finals · 17th place · 124 teams entered · <span className="site-footer__nowrap">1492.25 pts</span>{' '}
+                ERC 2026 · 1st/124 qualification · 17th/25 finals · <span className="site-footer__nowrap">1492.25 pts</span>{' '}
                 <span className="site-footer__nowrap">· Leap-2 in development</span>
               </span>
             </div>
@@ -53,6 +53,7 @@ export function Footer() {
               <Link href="/leap-2">Leap-2</Link>
               <Link href="/team">Engineering crew</Link>
               <Link href="/news">Mission dispatches</Link>
+              <Link href="/events">Events</Link>
               <Link href="/gallery">Field gallery</Link>
             </nav>
             <span className="site-footer__heading site-footer__heading--sub">RESOURCES</span>

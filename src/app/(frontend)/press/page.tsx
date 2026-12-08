@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { CopyButton } from '@/components/CopyButton'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
+import { TEAM_CONTACT } from '@/lib/contact'
+import { ERC_RESULT_LINE } from '@/lib/ercResult'
 import { authoritativeGalleryImages } from '@/lib/gallery'
 import { LEGAL } from '@/lib/legal'
 import { breadcrumbJsonLd, pageMetadata, SITE_EMAIL, SITE_URL, socialImageDimensions, webPageJsonLd } from '@/lib/seo'
@@ -26,26 +28,27 @@ const CREDIT = 'Photo: HSM Aries (hsmaries.space)'
 const BOILERPLATE = {
   en: {
     long: [
-      'HSM Aries is the student space-robotics initiative of the Chair of Drive, Automation, and Robotics Technologies at Hochschule Schmalkalden in Thuringia, Germany. Undergraduate and postgraduate students from eight departments — mechanical, electrical, software and autonomy, communications, drill and manipulator, drone, science, and mission resources and outreach — design, build and field planetary rovers in the LEAP series.',
-      'LEAP-One, Project 01, is a six-wheel rocker-bogie rover with a six-axis robotic arm and a 530 mm sampling drill. At the European Rover Challenge 2026 finals at AGH University in Kraków (4–6 September 2026) it finished 17th of 25 finalist teams, from a starting field of 124 registered teams, with 1492.25 of 3000 points — 4th in documentation and 6th in navigation droning. It was the team’s first ERC appearance, achieved without major sponsorship. Leap-2, the next LEAP rover, is in development.',
+      'HSM Aries is the student space-robotics initiative of the Chair of Drive, Automation, and Robotics Technologies at Hochschule Schmalkalden in Thuringia, Germany. Undergraduate and postgraduate students from seven departments — mechanical (including drill and manipulator), electrical, software and autonomy, communications, drone, science, and mission resources and outreach — design, build and field planetary rovers in the LEAP series.',
+      'LEAP-One, Project 01, is a six-wheel rocker-bogie rover with a six-axis robotic arm and a 530 mm sampling drill. In the European Rover Challenge 2026 it qualified 1st of 124 registered teams (239.75 of 250 points) and finished 17th of 25 finalist teams at the finals at AGH University in Kraków (4–6 September 2026), with 1492.25 of 3000 points — 4th in documentation and 6th in navigation droning. It was the team’s first ERC appearance, achieved without major sponsorship. Leap-2, the next LEAP rover, is in development.',
     ],
     short:
-      'HSM Aries is the student space-robotics team of Hochschule Schmalkalden, Germany. Its first planetary rover, LEAP-One, finished 17th at the European Rover Challenge 2026 finals in Kraków — from a starting field of 124 registered teams — on the team’s first ERC appearance. Leap-2, the next rover, is in development.',
+      'HSM Aries is the student space-robotics team of Hochschule Schmalkalden, Germany. Its first planetary rover, LEAP-One, qualified 1st of 124 registered teams for the European Rover Challenge 2026 and finished 17th of 25 in the finals in Kraków, on the team’s first ERC appearance. Leap-2, the next rover, is in development.',
   },
   de: {
     long: [
-      'HSM Aries ist die studentische Raumfahrtrobotik-Initiative am Chair of Drive, Automation, and Robotics Technologies der Hochschule Schmalkalden in Thüringen. Studierende aus Bachelor- und Masterstudiengängen entwerfen, bauen und testen in acht Abteilungen – Mechanik, Elektrik, Software und Autonomie, Kommunikation, Bohrer und Manipulator, Drohne, Wissenschaft sowie Ressourcen und Öffentlichkeitsarbeit – Planetenrover der LEAP-Serie.',
-      'LEAP-One, Projekt 01, ist ein sechsrädriger Rocker-Bogie-Rover mit einem sechsachsigen Roboterarm und einem 530-mm-Probenbohrer. Beim Finale der European Rover Challenge 2026 an der AGH-Universität Krakau (4.–6. September 2026) belegte er Platz 17 von 25 Finalteams, aus einem Starterfeld von 124 angemeldeten Teams, mit 1492,25 von 3000 Punkten – Platz 4 in der Dokumentation und Platz 6 im Navigation Droning. Es war die erste ERC-Teilnahme des Teams, erreicht ohne großes Sponsoring. Leap-2, Projekt 02, ist in Entwicklung.',
+      'HSM Aries ist die studentische Raumfahrtrobotik-Initiative am Chair of Drive, Automation, and Robotics Technologies der Hochschule Schmalkalden in Thüringen. Studierende aus Bachelor- und Masterstudiengängen entwerfen, bauen und testen in sieben Abteilungen – Mechanik (einschließlich Bohrer und Manipulator), Elektrik, Software und Autonomie, Kommunikation, Drohne, Wissenschaft sowie Ressourcen und Öffentlichkeitsarbeit – Planetenrover der LEAP-Serie.',
+      'LEAP-One, Projekt 01, ist ein sechsrädriger Rocker-Bogie-Rover mit einem sechsachsigen Roboterarm und einem 530-mm-Probenbohrer. In der European Rover Challenge 2026 qualifizierte er sich als Erster von 124 angemeldeten Teams (239,75 von 250 Punkten) und belegte im Finale an der AGH-Universität Krakau (4.–6. September 2026) Platz 17 von 25 Finalteams mit 1492,25 von 3000 Punkten – Platz 4 in der Dokumentation und Platz 6 im Navigation Droning. Es war die erste ERC-Teilnahme des Teams, erreicht ohne großes Sponsoring. Leap-2, der nächste LEAP-Rover, ist in Entwicklung.',
     ],
     short:
-      'HSM Aries ist das studentische Raumfahrtrobotik-Team der Hochschule Schmalkalden. Sein erster Planetenrover LEAP-One belegte beim Finale der European Rover Challenge 2026 in Krakau Platz 17 – aus einem Starterfeld von 124 angemeldeten Teams, bei der ersten ERC-Teilnahme des Teams. Der nächste Rover, Leap-2, ist in Entwicklung.',
+      'HSM Aries ist das studentische Raumfahrtrobotik-Team der Hochschule Schmalkalden. Sein erster Planetenrover LEAP-One qualifizierte sich als Erster von 124 angemeldeten Teams für die European Rover Challenge 2026 und belegte im Finale in Krakau Platz 17 von 25, bei der ersten ERC-Teilnahme des Teams. Der nächste Rover, Leap-2, ist in Entwicklung.',
   },
 }
 
 const QUICK_FACTS = [
-  { label: 'ERC 2026 finals', value: '17th', note: 'of 25 finalists · 124 teams registered' },
+  { label: 'ERC 2026 qualification', value: '1st', note: 'of 124 registered teams · 239.75 of 250' },
+  { label: 'ERC 2026 finals', value: '17th', note: 'of 25 finalists' },
   { label: 'Final score', value: '1492.25', note: 'of 3000 points' },
-  { label: 'Departments', value: '08', note: 'student engineering teams' },
+  { label: 'Departments', value: '07', note: 'on the Leap-2 crew' },
   { label: 'Next rover', value: 'Leap-2', note: 'In development' },
 ]
 
@@ -55,8 +58,8 @@ const PRESS_FACTS: Array<[string, string]> = [
   ['Home', `${LEGAL.institution}, ${LEGAL.street}, ${LEGAL.postalCode} ${LEGAL.city}, Thuringia, Germany`],
   ['Affiliation', `${LEGAL.chair}, ${LEGAL.institution}`],
   ['Rovers', 'LEAP-One — Project 01, ERC 2026 finalist · Leap-2 — in development'],
-  ['Latest result', 'ERC 2026 finals, AGH University, Kraków, 4–6 September 2026 — 17th of 25 finalists, from 124 registered teams · 1492.25 of 3000 points'],
-  ['Press contact', SITE_EMAIL],
+  ['Latest result', `${ERC_RESULT_LINE} · finals at AGH University, Kraków, 4–6 September 2026`],
+  ['Press contact', `${TEAM_CONTACT.name}, ${TEAM_CONTACT.role} · ${TEAM_CONTACT.email} · ${TEAM_CONTACT.phone}`],
   ['Photo credit', CREDIT],
 ]
 
