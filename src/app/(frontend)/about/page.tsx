@@ -9,6 +9,7 @@ import { MagneticLink } from '@/components/MagneticLink'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { PartnersBand } from '@/components/PartnersBand'
+import { MENTOR_SLUGS, PRINCIPAL_ADVISOR_SLUGS, crewHeadcount, crewSlugs, leapTwoCrew } from '@/lib/crews'
 import { getTeam } from '@/lib/team'
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '@/lib/seo'
 
@@ -67,6 +68,12 @@ export default async function AboutPage() {
   const team = (await getTeam()).filter((member) => !member.isAlumni)
   const leadership = team.filter((member) => member.rank === 'Commander' || member.rank === 'Captain').slice(0, 5)
   const mentors = team.filter((member) => member.discipline === 'mentors')
+  // Hero readout describes the current crew: the Leap-2 roster (as /team/leap-2 counts it) plus the advisors and
+  // mentors listed on /team, each person once.
+  const hasProfile = (slug: string) => team.some((member) => member.slug === slug)
+  const leapTwoSlugs = new Set(crewSlugs(leapTwoCrew))
+  const advisorCount = [...new Set([...PRINCIPAL_ADVISOR_SLUGS, ...MENTOR_SLUGS])].filter((slug) => hasProfile(slug) && !leapTwoSlugs.has(slug)).length
+  const crewAndAdvisors = crewHeadcount(leapTwoCrew, hasProfile) + advisorCount
 
   return (
     <PageShell>
@@ -94,8 +101,8 @@ export default async function AboutPage() {
           </div>
         </div>
         <div className="mission-hero__readout" aria-label="Mission team facts">
-          <div><strong>{String(team.length).padStart(2, '0')}</strong><span>Crew + advisors</span></div>
-          <div><strong>08</strong><span>Departments</span></div>
+          <div><strong>{String(crewAndAdvisors).padStart(2, '0')}</strong><span>Leap-2 crew + advisors</span></div>
+          <div><strong>{String(leapTwoCrew.departments.length).padStart(2, '0')}</strong><span>Leap-2 departments</span></div>
           <div><strong>17/124</strong><span>Place / registered teams · 25 finalists</span></div>
         </div>
       </section>
