@@ -369,3 +369,98 @@
     padding: 88px var(--page-pad);
   }
 }
+
+/* Progress tracker under the project navigation: Concept → Design → Build → Test → Competition.
+   Done phases in white, the current one in the accent with a bar, upcoming ones muted. */
+.project-progress {
+  border-bottom: 1px solid #252c30;
+  padding: 34px 5vw 38px;
+}
+
+.project-progress .project-kicker {
+  margin-bottom: 18px;
+}
+
+.project-progress__steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-progress__step {
+  border-top: 2px solid #30373b;
+  padding: 16px 18px 0 0;
+}
+
+.project-progress__step span,
+.project-progress__step small {
+  color: #7d898f;
+  display: block;
+  font:
+    11px/1.5 Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-progress__step strong {
+  color: #7d898f;
+  display: block;
+  font:
+    600 clamp(20px, 1.9vw, 28px)/1.15 'Space Grotesk Variable',
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 8px 0 6px;
+}
+
+.project-progress__step.is-done {
+  border-top-color: #aeb7bc;
+}
+
+.project-progress__step.is-done strong {
+  color: #eef2f4;
+}
+
+.project-progress__step.is-current {
+  border-top-color: #ff5a1f;
+}
+
+.project-progress__step.is-current strong,
+.project-progress__step.is-current small {
+  color: #ff743f;
+}
+
+@media (max-width: 760px) {
+  .project-progress {
+    padding: 28px 6vw 30px;
+  }
+
+  .project-progress__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .project-progress__step {
+    align-items: baseline;
+    border-left: 2px solid #30373b;
+    border-top: 0;
+    display: grid;
+    gap: 0 14px;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    padding: 10px 0 10px 14px;
+  }
+
+  .project-progress__step strong {
+    font-size: 19px;
+    margin: 0;
+  }
+
+  .project-progress__step.is-done {
+    border-left-color: #aeb7bc;
+  }
+
+  .project-progress__step.is-current {
+    border-left-color: #ff5a1f;
+  }
+}
