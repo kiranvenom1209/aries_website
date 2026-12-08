@@ -6,7 +6,7 @@ import { formsNotifyAddress, smtpSettings } from '@/lib/mail'
 
 export const dynamic = 'force-dynamic'
 
-type Field = { key: string; label: string; name: string; long?: boolean }
+type Field = { key: string; label: string; name: string; long?: boolean; optional?: boolean }
 
 const FIRST: Field = { key: 'firstName', label: 'First name', name: 'first-name' }
 const SURNAME: Field = { key: 'surname', label: 'Surname', name: 'surname' }
@@ -35,11 +35,12 @@ const FORMS: Record<FormName, { context: string; fields: Field[]; title: string 
     context: 'partner',
     title: 'Partnership',
     fields: [
-      FIRST,
-      SURNAME,
-      { key: 'company', label: 'Organisation', name: 'company' },
+      // One name field since 2026-12-08; it is stored as firstName.
+      { key: 'firstName', label: 'Name', name: 'name' },
+      { key: 'company', label: 'Company', name: 'company' },
       EMAIL,
-      { key: 'partnershipScope', label: 'Partnership scope', name: 'partnership-scope' },
+      { key: 'phone', label: 'Phone', name: 'phone', optional: true },
+      { key: 'partnershipLevel', label: 'Partnership level', name: 'partnership-level', optional: true },
       { key: 'message', label: 'Message', long: true, name: 'message' },
     ],
   },
@@ -108,6 +109,7 @@ export async function POST(request: Request) {
   const values: Record<string, string> = {}
   for (const field of form.fields) {
     const value = String(body.get(field.name) ?? '').trim()
+    if (!value && field.optional) continue
     if (!value || value.length > (field.long ? LONG_MAX : SHORT_MAX)) return reply(request, 400, 'invalid')
     values[field.key] = value
   }
@@ -124,7 +126,9 @@ export async function POST(request: Request) {
         firstName: values.firstName,
         form: formName,
         message: values.message,
+        partnershipLevel: values.partnershipLevel,
         partnershipScope: values.partnershipScope,
+        phone: values.phone,
         semester: values.semester,
         status: 'new',
         studyProgram: values.studyProgram,
@@ -135,13 +139,13 @@ export async function POST(request: Request) {
 
     if (smtpSettings()) {
       const site = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin
-      const lines = form.fields.map((field) =>
+      const lines = form.fields.filter((field) => values[field.key]).map((field) =>
         field.long ? `\n${field.label}:\n${values[field.key]}\n` : `${field.label}: ${values[field.key]}`,
       )
       try {
         await payload.sendEmail({
           replyTo: values.email,
-          subject: `[hsmaries.space] ${form.title}: ${values.firstName} ${values.surname}`,
+          subject: `[hsmaries.space] ${form.title}: ${[values.firstName, values.surname].filter(Boolean).join(' ')}`,
           text: [
             `New message from the "${form.title}" form on the website.`,
             '',

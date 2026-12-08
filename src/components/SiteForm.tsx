@@ -11,11 +11,13 @@ type SiteFormProps = {
   children: ReactNode
   className?: string
   name: 'general-contact' | 'join-aries' | 'partnership-enquiry'
+  /** Shown above the button; pass null when the form has optional fields. */
+  note?: string | null
   submitLabel: string
   successContext: 'contact' | 'join' | 'partner'
 }
 
-export function SiteForm({ children, className, name, submitLabel, successContext }: SiteFormProps) {
+export function SiteForm({ children, className, name, note = 'All fields are required.', submitLabel, successContext }: SiteFormProps) {
   const [error, setError] = useState<ReactNode>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const noteId = `${name}-note`
@@ -90,9 +92,9 @@ export function SiteForm({ children, className, name, submitLabel, successContex
         <label>Do not fill this out: <input name="bot-field" /></label>
       </p>
       {children}
-      <p className="form-note" id={noteId}>All fields are required.</p>
+      {note ? <p className="form-note" id={noteId}>{note}</p> : null}
       <button
-        aria-describedby={noteId}
+        aria-describedby={note ? noteId : undefined}
         className="button button--solid"
         disabled={isSubmitting}
         type="submit"

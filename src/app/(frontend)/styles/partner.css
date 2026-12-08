@@ -1,0 +1,511 @@
+/* /partner — sections added in the 2026-12-08 rebuild. Imported by the partner page only. */
+
+.partner-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 34px;
+}
+
+.conversion-hero--partner .conversion-hero__metrics span {
+  flex-basis: 150px;
+}
+
+.partner-section {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: clamp(40px, 7vw, 120px);
+  grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
+  padding: clamp(84px, 9vw, 150px) var(--page-pad);
+}
+
+.partner-section:nth-of-type(even) {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    var(--surface);
+  background-size: 118px 118px;
+}
+
+.partner-section__header > .hero__eyebrow {
+  margin-bottom: 24px;
+}
+
+.partner-section h2 {
+  font-family: var(--display);
+  font-size: clamp(40px, 4.4vw, 70px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.partner-section h2 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.partner-section__header > p {
+  color: #aab5ba;
+  font-size: 16px;
+  line-height: 1.62;
+  margin: 28px 0 0;
+  max-width: 440px;
+}
+
+/* 01 — benefits */
+.partner-benefits__grid {
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.partner-benefits__grid article {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: clamp(24px, 2.6vw, 38px);
+}
+
+.partner-benefits__grid span,
+.partner-steps__list span {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.partner-benefits__grid h3,
+.partner-steps__list h3,
+.partner-record__list h3 {
+  color: #f4f6f7;
+  font-family: var(--display);
+  font-size: clamp(22px, 1.9vw, 29px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 18px 0 12px;
+}
+
+.partner-benefits__grid p,
+.partner-steps__list p,
+.partner-record__list p {
+  color: #9daab0;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 02, 03 — tables */
+.partner-table-wrap {
+  overflow-x: auto;
+}
+
+.partner-table {
+  border-collapse: collapse;
+  min-width: 520px;
+  width: 100%;
+}
+
+.partner-table thead th {
+  border-bottom: 1px solid var(--line-bright);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  padding: 0 18px 14px 0;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.partner-table tbody th,
+.partner-table td {
+  border-bottom: 1px solid var(--line);
+  color: #c5cdd0;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 18px 18px 18px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.partner-table tbody th {
+  color: #f4f6f7;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.partner-table--levels tbody th {
+  color: var(--accent-bright);
+  width: 30%;
+}
+
+.partner-status {
+  border: 1px solid currentColor;
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 4px 9px;
+  text-transform: uppercase;
+}
+
+.partner-status--open {
+  color: var(--accent-bright);
+}
+
+.partner-status--covered {
+  color: #7fd1a8;
+}
+
+/* 04 — partners */
+.partner-record__list {
+  border-top: 1px solid var(--line);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.partner-record__list li {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 180px minmax(0, 1fr);
+  padding: 24px 0;
+}
+
+.partner-record__logo {
+  align-items: center;
+  background: #f4f6f7;
+  display: flex;
+  height: 84px;
+  justify-content: center;
+  padding: 12px 16px;
+}
+
+.partner-record__list h3 {
+  margin: 0;
+}
+
+.partner-record__list h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.partner-record__list h3 a:hover {
+  color: var(--accent-bright);
+}
+
+.partner-record__list p {
+  margin-top: 8px;
+}
+
+/* 05 — steps */
+.partner-steps__list {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.partner-steps__list li {
+  border-right: 1px solid var(--line);
+  padding: 28px clamp(18px, 2vw, 30px) 0 0;
+}
+
+.partner-steps__list li + li {
+  padding-left: clamp(18px, 2vw, 30px);
+}
+
+.partner-steps__list li:last-child {
+  border-right: 0;
+}
+
+/* 06 — contact card beside the form */
+.partner-contact {
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 22px;
+  margin-top: 38px;
+  padding-top: 28px;
+}
+
+.partner-contact__photo {
+  aspect-ratio: 4 / 5;
+  flex: none;
+  height: auto;
+  object-fit: cover;
+  width: 96px;
+}
+
+.partner-contact p {
+  color: #c5cdd0;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+
+.partner-contact a {
+  color: #eff4f6;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.partner-contact .partner-contact__name {
+  color: #f4f6f7;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin-bottom: 2px;
+}
+
+.partner-contact .partner-contact__role {
+  color: var(--accent-bright);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.partner-contact .partner-contact__promise {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+.partner-optional {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: none;
+}
+
+/* 07 — FAQ */
+.partner-faq__list {
+  border-top: 1px solid var(--line);
+}
+
+.partner-faq__list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.partner-faq__list summary {
+  color: #f4f6f7;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: -0.02em;
+  list-style: none;
+  padding: 22px 40px 22px 0;
+  position: relative;
+}
+
+.partner-faq__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.partner-faq__list summary::after {
+  color: var(--accent);
+  content: '+';
+  font-family: var(--mono);
+  position: absolute;
+  right: 4px;
+  top: 22px;
+}
+
+.partner-faq__list details[open] summary::after {
+  content: '−';
+}
+
+.partner-faq__list p {
+  color: #aab5ba;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 24px;
+  max-width: 640px;
+}
+
+@media (max-width: 1100px) {
+  .partner-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .partner-benefits__grid,
+  .partner-steps__list {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-steps__list li,
+  .partner-steps__list li + li {
+    border-bottom: 1px solid var(--line);
+    border-right: 0;
+    padding: 24px 0;
+  }
+
+  .partner-record__list li {
+    gap: 18px;
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .partner-record__logo {
+    height: 64px;
+  }
+
+  /* Tables become stacked rows: the area or level as a heading, the rest beneath it. */
+  .partner-table {
+    min-width: 0;
+  }
+
+  .partner-table thead {
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .partner-table tr {
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 6px 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 16px 0;
+  }
+
+  .partner-table tbody th,
+  .partner-table td {
+    border-bottom: 0;
+    padding: 0;
+  }
+
+  .partner-table tbody tr > td:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .partner-table tbody tr > td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .partner-table--levels tbody th {
+    width: auto;
+  }
+}
+
+/* Reach — rendered only once src/lib/reach.ts holds a measured figure or a confirmed 2027 event. */
+.partner-reach__figures {
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  margin: 0;
+}
+
+.partner-reach__figures > div {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 30px);
+}
+
+.partner-reach__figures dt {
+  color: #9daab0;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+  order: 2;
+}
+
+/* Value first, then the label (dt), then its source and date. */
+.partner-reach__figures dd {
+  display: contents;
+}
+
+.partner-reach__figures strong {
+  order: 1;
+}
+
+.partner-reach__figures small {
+  order: 3;
+}
+
+.partner-reach__figures strong {
+  color: #f4f6f7;
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.2vw, 48px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.partner-reach__figures small,
+.partner-reach__events span,
+.partner-reach__events small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.partner-reach__figures small {
+  display: block;
+  margin-top: 6px;
+}
+
+.partner-reach__events-title {
+  color: #f4f6f7;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin: 40px 0 14px;
+}
+
+.partner-reach__events {
+  border-top: 1px solid var(--line);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.partner-reach__events li {
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  padding: 16px 0;
+}
+
+.partner-reach__events strong {
+  color: #f4f6f7;
+  font-size: 16px;
+}
+
+@media (max-width: 700px) {
+  .partner-reach__events li {
+    gap: 4px;
+    grid-template-columns: 1fr;
+  }
+}
+
+.partner-reach__more {
+  margin: 18px 0 0;
+}
