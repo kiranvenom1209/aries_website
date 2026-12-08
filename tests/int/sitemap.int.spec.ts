@@ -50,7 +50,7 @@ describe('Sitemap migration compatibility', () => {
     const profiles = parse(await (await teamSitemap()).text())
     const profileUrls = locations(profiles)
     const combined = [...pageUrls, ...postUrls, ...profileUrls]
-    expect(pageUrls).toHaveLength(17)
+    expect(pageUrls).toHaveLength(18)
     expect(pageUrls).toEqual(expect.arrayContaining(['https://hsmaries.space/impressum', 'https://hsmaries.space/datenschutz']))
     // Crew pages live under /team/ but are pages, not profiles.
     expect(pageUrls).toEqual(expect.arrayContaining(['https://hsmaries.space/team/leap-one', 'https://hsmaries.space/team/leap-2']))
