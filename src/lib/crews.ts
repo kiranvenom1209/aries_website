@@ -232,7 +232,7 @@ export const leapTwoCrew: Crew = {
         crewMember('Preksha Dankhara', 'preksha-dankhara', '/media/leap2-crew-preksha-dankhara.jpg'),
         crewMember('Aayush Desai', 'aayush-desai', '/media/leap2-crew-aayush-desai.jpg'),
         crewMember('Hamid Azim Shah', 'hamid-azim-shah', '/media/leap2-crew-hamid-azim-shah.jpg'),
-        crewMember('Ayaan Afridi', 'ayaan-afridi'),
+        crewMember('Ayaan Afridi', 'ayaan-afridi', '/media/leap2-crew-ayaan-afridi.jpg'),
         crewMember('Aditya Shrivastava', 'aditya-shrivastava', '/media/leap2-crew-aditya-shrivastava.jpg'),
         crewMember('Md Bashar', 'md-bashar'),
       ],
