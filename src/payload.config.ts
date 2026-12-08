@@ -12,6 +12,7 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Downloads } from './collections/Downloads'
+import { Events } from './collections/Events'
 import { FormSubmissions } from './collections/FormSubmissions'
 import { Gallery } from './collections/Gallery'
 import { News } from './collections/News'
@@ -78,7 +79,7 @@ export default buildConfig({
       beforeLogin: ['/admin/LoginIntro#LoginIntro'],
     },
   },
-  collections: [News, Media, Gallery, Team, Sponsors, Downloads, FormSubmissions, Users],
+  collections: [News, Events, Media, Gallery, Team, Sponsors, Downloads, FormSubmissions, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   // Form notifications and CMS password resets go out over SMTP when it is configured (SMTP_* in the server .env);

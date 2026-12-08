@@ -33,6 +33,7 @@ const navigation: NavItem[] = [
     label: 'Team',
   },
   { href: '/news', label: 'News' },
+  { href: '/events', label: 'Events' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/contact', label: 'Contact' },
 ]

@@ -86,6 +86,14 @@ export const SITE_PAGES: SitePage[] = [
     title: 'Mission updates',
   },
   {
+    changeFrequency: 'weekly',
+    path: '/events',
+    priority: 0.7,
+    section: 'Updates',
+    summary: 'Upcoming and past talks, live rover demos, workshops and competitions, including the Alpine Rover Challenge and ERC 2027.',
+    title: 'Events',
+  },
+  {
     changeFrequency: 'monthly',
     path: '/gallery',
     priority: 0.8,
@@ -98,7 +106,7 @@ export const SITE_PAGES: SitePage[] = [
     path: '/join',
     priority: 0.7,
     section: 'Get involved',
-    summary: 'How students of Hochschule Schmalkalden can join one of the eight departments, with an application form.',
+    summary: 'How students of Hochschule Schmalkalden can join one of the seven departments, with an application form.',
     title: 'Join the crew',
   },
   {

@@ -37,6 +37,22 @@ export type NewsStory = {
 
 const sourceNews: NewsStory[] = [
   {
+    "slug": "live-demo-and-talk-at-the-international-engineering-week-2026",
+    "title": "Live demo and talk at the International Engineering Week 2026",
+    "excerpt": "On Friday, 11 December, at 12:00, HSM Aries gives a live demo and a presentation at the International Engineering Week 2026 at Hochschule Schmalkalden. A three-day ROS workshop, open to participants from outside the team, follows.",
+    "publishedAt": "2026-12-08T15:00:00.000Z",
+    "category": "Outreach",
+    "image": "/media/space-night-rover.jpg",
+    "imageAlt": "The HSM Aries team gathered around LEAP-One and the quadcopter at the Space Night 2026 exhibition in Jena.",
+    "body": [
+      "HSM Aries gives a live demo and a presentation at the International Engineering Week 2026 at Hochschule Schmalkalden on Friday, 11 December, at 12:00. We will present the team and the LEAP rover programme and show our rover live.",
+      "Since 2011, a team of students of Hochschule Schmalkalden has organised the International Engineering Week every December: lectures from all fields of engineering, workshops and events such as a bowling evening and a company visit. Participants can earn 2.5 ECTS through an optional exam at the end of the week.",
+      "It is our second talk on campus this term: on 18 November we presented HSM Aries to Master's students, with more than 50 people in the room.",
+      "Next, the team runs a three-day ROS workshop on the robotics framework behind our rover software. It is open to participants from outside the team; the dates follow on the events page, where you can register by email.",
+      "All upcoming dates, including the Alpine Rover Challenge in Davos in June 2027, are now collected on the new events page."
+    ]
+  },
+  {
     "slug": "personnel-update-19-new-members-join-the-leap-2-crew",
     "title": "Personnel update: 19 new members join the Leap-2 crew",
     "excerpt": "Nineteen new members join fourteen people from the LEAP-One crew, bringing the Leap-2 crew to 33 across seven departments. Priyam Bhatnagar takes over as Software Lead.",
