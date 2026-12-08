@@ -606,3 +606,8 @@
   .aries-home-fieldline > * + * { border-left: 0; border-top: 1px solid var(--line); }
   .aries-home-fieldline b { display: inline; }
 }
+
+/* Ordinals in the proof list keep their case ("1st/124", not "1ST/124"). */
+.aries-home-leap-proof__facts b {
+  text-transform: none;
+}

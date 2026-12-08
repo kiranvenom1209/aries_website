@@ -164,7 +164,7 @@ function NeighbourCell({ direction, story }: { direction: 'previous' | 'next'; s
 }
 
 const CONTINUE_LINKS = [
-  { eyebrow: 'Project 02', href: '/leap-2', label: 'Explore Leap-2' },
+  { eyebrow: 'Leap-2', href: '/leap-2', label: 'Explore Leap-2' },
   { eyebrow: 'Project 01', href: '/leap-one', label: 'LEAP-One dossier' },
   { eyebrow: 'Photography', href: '/gallery', label: 'Field gallery' },
   { eyebrow: 'Contact', href: '/contact', label: 'Join or partner' },

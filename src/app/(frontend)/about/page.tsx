@@ -9,6 +9,8 @@ import { MagneticLink } from '@/components/MagneticLink'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { PartnersBand } from '@/components/PartnersBand'
+import { MENTOR_SLUGS, PRINCIPAL_ADVISOR_SLUGS, crewHeadcount, crewSlugs, leapTwoCrew } from '@/lib/crews'
+import { ERC_FINALS_STAT, ERC_QUALIFICATION_STAT } from '@/lib/ercResult'
 import { getTeam } from '@/lib/team'
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '@/lib/seo'
 
@@ -27,8 +29,8 @@ export const metadata: Metadata = pageMetadata({
 
 const programmeRecord = [
   { label: 'Project 01', value: 'LEAP-One', note: 'First rover of the LEAP series.' },
-  { label: 'ERC 2026 finals', value: '4–6 Sep', note: 'AGH Kraków, 25 finalist teams.' },
-  { label: 'Place / registered teams', value: '17/124', note: '25 finalists · 1492.25 of 3000 points.' },
+  { label: 'Qualification', value: '1st/124', note: '239.75 of 250 points, June 2026.' },
+  { label: 'Finals', value: '17th/25', note: 'AGH Kraków, 4–6 Sep · 1492.25 of 3000 points.' },
   { label: 'Documentation', value: '4th', note: '364.25 of 400 points.' },
   { label: 'Navigation droning', value: '6th', note: '265 of 300 points.' },
 ]
@@ -51,7 +53,7 @@ const principles = [
   },
   {
     code: '04',
-    title: 'One team across eight departments',
+    title: 'One team across seven departments',
     copy: 'Undergraduate and postgraduate students from mechanical, electrical, software and science backgrounds share one lab, one rover and one deadline.',
   },
 ]
@@ -67,6 +69,12 @@ export default async function AboutPage() {
   const team = (await getTeam()).filter((member) => !member.isAlumni)
   const leadership = team.filter((member) => member.rank === 'Commander' || member.rank === 'Captain').slice(0, 5)
   const mentors = team.filter((member) => member.discipline === 'mentors')
+  // Hero readout describes the current crew: the Leap-2 roster (as /team/leap-2 counts it) plus the advisors and
+  // mentors listed on /team, each person once.
+  const hasProfile = (slug: string) => team.some((member) => member.slug === slug)
+  const leapTwoSlugs = new Set(crewSlugs(leapTwoCrew))
+  const advisorCount = [...new Set([...PRINCIPAL_ADVISOR_SLUGS, ...MENTOR_SLUGS])].filter((slug) => hasProfile(slug) && !leapTwoSlugs.has(slug)).length
+  const crewAndAdvisors = crewHeadcount(leapTwoCrew, hasProfile) + advisorCount
 
   return (
     <PageShell>
@@ -74,11 +82,11 @@ export default async function AboutPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About HSM Aries' }])} />
       <section className="mission-hero">
         <Image
-          alt="HSM Aries team with LEAP-One and AQUILA at Space Night"
+          alt="The HSM Aries team gathers around LEAP-One on the Mars yard at the ERC 2026 finals in Kraków."
           fill
           preload
           sizes="100vw"
-          src="/media/space-night-rover.jpg"
+          src="/media/erc-2026-finals-48-team-around-leap-one.jpg"
         />
         <div aria-hidden="true" className="mission-hero__shade" />
         <div aria-hidden="true" className="mission-hero__orbit" />
@@ -94,9 +102,10 @@ export default async function AboutPage() {
           </div>
         </div>
         <div className="mission-hero__readout" aria-label="Mission team facts">
-          <div><strong>{String(team.length).padStart(2, '0')}</strong><span>Crew + advisors</span></div>
-          <div><strong>08</strong><span>Departments</span></div>
-          <div><strong>17/124</strong><span>Place / registered teams · 25 finalists</span></div>
+          <div><strong>{String(crewAndAdvisors).padStart(2, '0')}</strong><span>Leap-2 crew + advisors</span></div>
+          <div><strong>{String(leapTwoCrew.departments.length).padStart(2, '0')}</strong><span>Leap-2 departments</span></div>
+          <div><strong>{ERC_QUALIFICATION_STAT.value}</strong><span>{ERC_QUALIFICATION_STAT.label} · ERC 2026</span></div>
+          <div><strong>{ERC_FINALS_STAT.value}</strong><span>{ERC_FINALS_STAT.label} · ERC 2026</span></div>
         </div>
       </section>
 
@@ -112,7 +121,7 @@ export default async function AboutPage() {
               HSM Aries brings mechanical engineering, electronics, autonomous software, scientific payloads and mission operations into one space robotics initiative.
             </p>
             <p>
-              LEAP-One is Project 01 in the LEAP series. From 124 registered teams, 25 qualified for the ERC 2026 finals in Kraków. We finished 17th with 1492.25 points on our first attempt, without major sponsorship. With gratitude to the partners who supported us, we see this as the beginning. Leap-2, Project 02, takes that experience forward.
+              LEAP-One is Project 01 in the LEAP series. It qualified 1st of 124 registered teams for ERC 2026 and finished 17th of 25 in the finals in Kraków with 1492.25 points, on our first attempt and without major sponsorship. With gratitude to the partners who supported us, we see this as the beginning. Leap-2 takes that experience forward.
             </p>
           </div>
         </div>
@@ -135,7 +144,7 @@ export default async function AboutPage() {
           <li className="programme-record__next">
             <span>Next rover</span>
             <strong>Leap-2</strong>
-            <p>Project 02 · in development</p>
+            <p>In development</p>
             <MagneticLink className="text-link" href="/leap-2">Explore Leap-2</MagneticLink>
           </li>
         </ol>
@@ -277,7 +286,7 @@ export default async function AboutPage() {
       <PartnersBand />
 
       <section className="mission-cta">
-        <span>Project 02 needs your discipline</span>
+        <span>Leap-2 needs your discipline</span>
         <h2>Build something<br />that leaves the classroom.</h2>
         <div>
           <MagneticLink className="button button--solid" href="/join">Join the crew</MagneticLink>

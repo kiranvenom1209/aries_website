@@ -37,10 +37,45 @@ export type NewsStory = {
 
 const sourceNews: NewsStory[] = [
   {
+    "slug": "live-demo-and-talk-at-the-international-engineering-week-2026",
+    "title": "Live demo and talk at the International Engineering Week 2026",
+    "excerpt": "On Friday, 11 December, at 12:00, HSM Aries gives a live demo and a presentation at the International Engineering Week 2026 at Hochschule Schmalkalden. A three-day ROS workshop, open to participants from outside the team, follows.",
+    "publishedAt": "2026-12-08T15:00:00.000Z",
+    "category": "Outreach",
+    "image": "/media/space-night-rover.jpg",
+    "imageAlt": "The HSM Aries team gathered around LEAP-One and the quadcopter at the Space Night 2026 exhibition in Jena.",
+    "body": [
+      "HSM Aries gives a live demo and a presentation at the International Engineering Week 2026 at Hochschule Schmalkalden on Friday, 11 December, at 12:00. We will present the team and the LEAP rover programme and show our rover live.",
+      "Since 2011, a team of students of Hochschule Schmalkalden has organised the International Engineering Week every December: lectures from all fields of engineering, workshops and events such as a bowling evening and a company visit. Participants can earn 2.5 ECTS through an optional exam at the end of the week.",
+      "It is our second talk on campus this term: on 18 November we presented HSM Aries to Master's students, with more than 50 people in the room.",
+      "Next, the team runs a three-day ROS workshop on the robotics framework behind our rover software. It is open to participants from outside the team; the dates follow on the events page, where you can register by email.",
+      "All upcoming dates, including the Alpine Rover Challenge in Davos in June 2027, are now collected on the new events page."
+    ]
+  },
+  {
+    "slug": "personnel-update-19-new-members-join-the-leap-2-crew",
+    "title": "Personnel update: 19 new members join the Leap-2 crew",
+    "excerpt": "Nineteen new members join fourteen people from the LEAP-One crew, bringing the Leap-2 crew to 33 across seven departments. Priyam Bhatnagar takes over as Software Lead.",
+    "publishedAt": "2026-12-08T12:00:00.000Z",
+    "category": "Team",
+    "image": "/media/erc-2026-finals-52-team-lineup-with-flags.jpg",
+    "imageAlt": "The full team lines up outside the AGH building with the German and Thuringian flags, LEAP-One and the quadcopter at the centre.",
+    "body": [
+      "HSM Aries has formed the crew for Leap-2, the second rover of the LEAP series. Nineteen new members join fourteen people from the LEAP-One crew that competed at the ERC 2026 finals in Kraków, bringing the Leap-2 crew to 33.",
+      "Mechanical & Drivetrain welcomes Ujjawal Agarwal, Abhishek Gandhe, Ana Clara Maia Felippe, Yashraj Vijay Sharma, Nirmit, Sarveshwar Thirukkattupalli Mageshkumar and Anushka Rajoria.",
+      "Electrical & Power Systems welcomes Mikhail Kuznestov, Kingshuk Maji, Vedant Vinayak Sapre, Nimish Naik, Ajay Thapaliya and Vishnu Vardhan Muniganti.",
+      "Software & Autonomy welcomes Preksha Dankhara, Aayush Desai, Hamid Azim Shah, Ayaan Afridi and Aditya Shrivastava.",
+      "Scientific Payload welcomes Anurag, joined by Anushka Rajoria and Vishnu Vardhan Muniganti. Vishnu also works in Communications & RF.",
+      "Harsha Vardhan Raju Gottimukkala leads the Leap-2 project and also takes on Mission Resources & Outreach. Brahama Teja Naroju, who led Mechanical and the manipulator on LEAP-One, leads Mechanical & Drivetrain as a mentor. Ayan Akbar Ali stays Electrical Lead, Vighnesh Madhav Deshmukh Communication Lead and Rahul Khandait Drone Lead. Priyam Bhatnagar, a software and navigation engineer on LEAP-One, is the new Software Lead.",
+      "Leap-2 is organised in seven departments, one fewer than LEAP-One: drill and manipulator work, which had a department of its own on LEAP-One, now sits within Mechanical & Drivetrain.",
+      "New members are listed as crew members for now; their titles follow as roles are assigned. The full roster is on the Leap-2 crew page under Team."
+    ]
+  },
+  {
     "slug": "mission-complete-hsm-aries-space-finishes-17th-of-25-at-the-erc-2026-finals-in-krakow",
-    "title": "Our first leap: 17th place from a starting field of 124 teams",
-    "excerpt": "On our first ERC appearance, HSM Aries finished 17th in the 25-team finals, from 124 registered teams worldwide. Built without major sponsorship, LEAP-One earned 1492.25 points. A proud beginning — and the experience driving Leap-2 forward.",
-    "seoDescription": "ERC 2026 finals, AGH Kraków: HSM Aries.space finished 17th in the 25-team finals, from a starting field of 124 registered teams, with 1492.25 of 3000 points — 4th in documentation, 6th in navigation droning. The full scoreboard and what it sets for Leap-2.",
+    "title": "Our first leap: 1st in qualification, 17th of 25 in the ERC 2026 finals",
+    "excerpt": "On our first ERC appearance, HSM Aries qualified 1st of 124 registered teams and finished 17th in the 25-team finals. Built without major sponsorship, LEAP-One earned 1492.25 points. A proud beginning — and the experience driving Leap-2 forward.",
+    "seoDescription": "ERC 2026, AGH Kraków: HSM Aries.space qualified 1st of 124 registered teams (239.75 of 250) and finished 17th in the 25-team finals with 1492.25 of 3000 points — 4th in documentation, 6th in navigation droning. The full scoreboard and what it sets for Leap-2.",
     "publishedAt": "2026-09-11T12:00:00.000Z",
     "category": "Competition",
     "image": "/media/erc-2026-finals-15-leap-one-mars-yard-arm-raised.jpg",
@@ -69,7 +104,7 @@ const sourceNews: NewsStory[] = [
       { "alt": "The team poses with the Japanese team, both flags side by side and LEAP-One behind them.", "url": "/media/erc-2026-finals-37-with-the-japanese-team.jpg", "caption": "The team poses with the Japanese team, both flags side by side and LEAP-One behind them." }
     ],
     "body": [
-      "Kraków, Poland — LEAP-One competed in the European Rover Challenge 2026 on-site finals, held 4–6 September 2026 at AGH University. From 124 registered teams worldwide, 25 qualified for the finals. HSM Aries.space finished 17th with 1492.25 of 3000 points.",
+      "Kraków, Poland — LEAP-One competed in the European Rover Challenge 2026 on-site finals, held 4–6 September 2026 at AGH University. HSM Aries.space had qualified 1st of 124 registered teams; 25 teams reached the finals. HSM Aries.space finished 17th with 1492.25 of 3000 points.",
       "The scoreboard",
       "Documentation was the strongest line: 364.25 of 400 points and 4th of 25. It was built on the joint-highest qualification score in the finals field, 239.75 of 250, and a final report of 124.5 of 150.",
       "Navigation droning scored 265 of 300, 6th of 25. Presentation scored 229 of 300 and AstroBio 215 of 300.",
@@ -81,7 +116,7 @@ const sourceNews: NewsStory[] = [
       "The field tasks that depend on autonomous traverse and on manipulation scored low. Traverse finished at 43 of 340, maintenance at 66 of 340 and probing at 12 of 240.",
       "LEAP-One was also over the mass allowance: −22 on a line worth up to 200 points, where nine teams scored the full 200 and no other team went negative. For a first-time team without major sponsorship, reaching the finals and taking 17th place is an achievement to be proud of. We are grateful to the partners who helped us get here. This is just the beginning: the lessons from LEAP-One are driving Leap-2 forward.",
       "The next rover: Leap-2",
-      "Leap-2 is Project 02 of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.",
+      "Leap-2 is the second rover of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.",
       "The documentation, droning and operations strengths carry over. Students who want to build the next rover, and partners who want to back it, are invited to join the next competition campaign.",
       "Thank you",
       "Our thanks go to the ERC organisers and AGH University for hosting the finals, to the other teams for three days of shared work on the Mars yard, and to Hochschule Schmalkalden, our sponsors and our supporters for carrying LEAP-One to Kraków."

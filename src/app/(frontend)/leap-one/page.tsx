@@ -239,7 +239,7 @@ export default function LeapOnePage() {
           </Link>
         </section>
         <section className="project-next project-section" id="roadmap">
-          <p className="project-kicker">NEXT / PROJECT 02</p>
+          <p className="project-kicker">NEXT / Leap-2</p>
           <h2>
             Every first leap
             <br />

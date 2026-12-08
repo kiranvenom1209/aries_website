@@ -23,7 +23,79 @@ export type GalleryChapter = {
   group: GalleryGroup
   heading: string
   intro: string
+  /** How many photos the chapter shows before "Show all" (default GALLERY_PREVIEW). */
+  preview?: number
   short: string
+}
+
+/** Photos a chapter shows before its "Show all" button. Chapters only a little longer show everything. */
+export const GALLERY_PREVIEW = 8
+/** A chapter collapses only when this many or more photos would be hidden; "Show 1 more" helps nobody. */
+const GALLERY_MIN_HIDDEN = 3
+
+/** Whether a chapter of `total` photos opens collapsed, and how many it shows then. */
+export const galleryPreviewCount = (chapter: GalleryChapter, total: number) => {
+  const preview = chapter.preview ?? GALLERY_PREVIEW
+  return total - preview >= GALLERY_MIN_HIDDEN ? preview : total
+}
+
+/**
+ * The picks each chapter leads with, in this order, by file name without extension. Matches curated files
+ * and CMS uploads alike (a CMS copy saved as `name-1.jpg` still matches `name`). Photos not listed keep
+ * their newest-first order after the picks. Chosen 2026-12-06 for the ERC chapter, the only long one; the
+ * event photographers' shots replace phone shots of the same moments. The lineup with flags (52) is left out
+ * because it is the /team/leap-2 cover.
+ */
+export const FEATURED_GALLERY_PHOTOS = [
+  'erc-2026-finals-47-team-celebrates-with-flags',
+  'erc-2026-finals-44-rover-arm-at-the-markers',
+  'erc-2026-finals-17-leap-one-climbs-rocky-slope',
+  'erc-2026-finals-53-operators-at-the-control-station',
+  'erc-2026-finals-21-gripper-on-maintenance-panel',
+  'erc-2026-finals-30-quadcopter-marker-sheet',
+  'erc-2026-finals-31-presentation-lecture-hall',
+  'erc-2026-finals-50-with-the-japanese-team-on-the-yard',
+]
+
+/** File name without folder, query, extension or case: the identity of a gallery photo across sources. */
+export const galleryStem = (src: string) => {
+  const file = (src.split('?')[0].split('/').pop() ?? src).toLowerCase()
+  let name = file
+  try {
+    name = decodeURIComponent(file)
+  } catch {
+    // keep the raw name
+  }
+  return name.replace(/\.[a-z0-9]+$/, '')
+}
+
+/** The stem without Payload's duplicate-upload suffix (`name-1` → `name`). */
+export const galleryStemWithoutCopySuffix = (stem: string) => stem.replace(/-\d+$/, '')
+
+const featuredRank = (image: GalleryImage) => {
+  const stem = galleryStem(image.src)
+  const rank = FEATURED_GALLERY_PHOTOS.indexOf(stem)
+  return rank >= 0 ? rank : FEATURED_GALLERY_PHOTOS.indexOf(galleryStemWithoutCopySuffix(stem))
+}
+
+/**
+ * The gallery page's reading order: chapter by chapter, each chapter's picks first, then the rest in
+ * their original newest-first order. The page and its lightbox both follow this order. The homepage rail
+ * keeps using the original list, so its first six photos do not change.
+ */
+export function orderGalleryImages(images: GalleryImage[]): GalleryImage[] {
+  const chapterRank = (image: GalleryImage) => {
+    const rank = galleryChapters.findIndex((chapter) => chapter.group === (image.group ?? 'archive'))
+    return rank >= 0 ? rank : galleryChapters.length
+  }
+  return images
+    .map((image, index) => ({ chapter: chapterRank(image), featured: featuredRank(image), image, index }))
+    .sort((a, b) =>
+      a.chapter - b.chapter ||
+      (a.featured < 0 ? Infinity : a.featured) - (b.featured < 0 ? Infinity : b.featured) ||
+      a.index - b.index,
+    )
+    .map(({ image }) => image)
 }
 
 /**
@@ -159,6 +231,17 @@ export const authoritativeGalleryImages: GalleryImage[] = [
   { alt: 'Several teams gather with their rovers and drones under Indian and German flags.', group: 'erc-2026', src: '/media/erc-2026-finals-38-teams-with-rovers-and-drones.jpg' },
   { alt: 'LEAP-One picks its way across the rocks of the Mars yard beside marker 9, with the crowd and the ERC flag behind.', group: 'erc-2026', src: '/media/erc-2026-finals-40-rover-on-the-rocks.jpg' },
   { alt: 'LEAP-One climbs the gravel with the team’s quadcopter riding on its deck.', group: 'erc-2026', src: '/media/erc-2026-finals-41-quadcopter-on-deck.jpg' },
+  // Event photographers' set (team has permission to publish, no credit required — confirmed 2026-12-06).
+  { alt: 'The team celebrates around LEAP-One on the Mars yard, waving the Thuringian and German flags.', group: 'erc-2026', src: '/media/erc-2026-finals-47-team-celebrates-with-flags.jpg' },
+  { alt: 'LEAP-One reaches out with its arm beside the QR-coded markers on the Mars yard, the crowd behind the rope line.', group: 'erc-2026', src: '/media/erc-2026-finals-44-rover-arm-at-the-markers.jpg' },
+  { alt: 'Two operators drive LEAP-One from their laptops at the control station beside the Mars yard.', group: 'erc-2026', src: '/media/erc-2026-finals-53-operators-at-the-control-station.jpg' },
+  { alt: 'The team and the Japanese team gather on the Mars yard, both flags held side by side in front of the rovers.', group: 'erc-2026', src: '/media/erc-2026-finals-50-with-the-japanese-team-on-the-yard.jpg' },
+  { alt: 'The full team lines up outside the AGH building with the German and Thuringian flags, LEAP-One and the quadcopter at the centre.', group: 'erc-2026', src: '/media/erc-2026-finals-52-team-lineup-with-flags.jpg' },
+  { alt: 'The team gathers close around LEAP-One on the Mars yard.', group: 'erc-2026', src: '/media/erc-2026-finals-48-team-around-leap-one.jpg' },
+  { alt: 'A team member stands beside LEAP-One at navigation marker 15 while spectators watch from the rope line.', group: 'erc-2026', src: '/media/erc-2026-finals-45-at-marker-15-with-spectators.jpg' },
+  { alt: 'Team members walk alongside LEAP-One across the rocky Mars yard during a run under a summer sky.', group: 'erc-2026', src: '/media/erc-2026-finals-49-field-run-on-the-mars-yard.jpg' },
+  { alt: 'The team gathers in the netted drone arena next to the pit tents, a quadcopter in the air above them.', group: 'erc-2026', src: '/media/erc-2026-finals-46-netted-drone-arena.jpg' },
+  { alt: 'The team poses outside the AGH building with the German flag, LEAP-One and the quadcopter in front.', group: 'erc-2026', src: '/media/erc-2026-finals-51-team-at-the-agh-building.jpg' },
   { alt: 'The team gathers around LEAP-One on the HSM Aries stand at Space Night 2026.', group: 'space-night-2026', src: '/media/DSC02769-scaled.jpg' },
   { alt: 'A camera crew films LEAP-One on the HSM Aries stand at Space Night 2026.', group: 'space-night-2026', position: '35% 50%', src: '/media/DSC02608-scaled.jpg' },
   { alt: 'The AQUILA quadcopter and the rover\'s gripper laid out on the table at Space Night 2026.', group: 'space-night-2026', src: '/media/DSC02577-scaled.jpg' },

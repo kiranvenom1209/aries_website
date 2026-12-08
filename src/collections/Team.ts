@@ -1,6 +1,7 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 
 import { editors, publicOrEditor } from '../access/roles'
+import { RESERVED_TEAM_SLUGS } from '../lib/crews'
 import { validateSafeURL } from '../access/validateURL'
 import { IMAGE_MIME_TYPES } from './fields/media'
 import { slugField } from './fields/slug'
@@ -30,6 +31,17 @@ export const Team: CollectionConfig = {
     delete: editors,
   },
   defaultSort: 'sortOrder',
+  hooks: {
+    // /team/leap-one and /team/leap-2 are crew pages; a profile with that slug would be unreachable.
+    beforeChange: [
+      ({ data }) => {
+        if (typeof data?.slug === 'string' && RESERVED_TEAM_SLUGS.includes(data.slug)) {
+          throw new APIError(`The slug “${data.slug}” is reserved for the /team/${data.slug} crew page. Choose another slug.`, 400, undefined, true)
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     {
       name: 'name',

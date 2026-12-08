@@ -36,7 +36,7 @@ export function ProjectHero({
       <div aria-hidden="true" className="project-hero__shade" />
       <div className="project-hero__content">
         <p className="project-kicker">
-          PROJECT {project === 'one' ? '01 / FIELD TESTED' : '02 / IN DEVELOPMENT'}
+          {project === 'one' ? 'PROJECT 01 / FIELD TESTED' : 'Leap-2 / IN DEVELOPMENT'}
         </p>
         <h1>
           {title}

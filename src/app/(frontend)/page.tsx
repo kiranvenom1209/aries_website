@@ -10,6 +10,7 @@ import { NewsRows } from '@/components/NewsList'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
 import { PartnersBand } from '@/components/PartnersBand'
+import { ERC_FINALS_STAT, ERC_QUALIFICATION_STAT } from '@/lib/ercResult'
 import { getNews } from '@/lib/news'
 import { DEFAULT_DESCRIPTION, DEFAULT_SOCIAL_IMAGE, DEFAULT_SOCIAL_IMAGE_ALT, pageMetadata, webPageJsonLd } from '@/lib/seo'
 
@@ -135,7 +136,7 @@ export default async function HomePage() {
         <Link className="aries-home-hero__mission-card" href="/leap-2">
           <span>NEXT ROVER</span>
           <strong>Leap-2</strong>
-          <p>Project 02 · in development</p>
+          <p>In development</p>
           <span className="aries-home-hero__mission-card__cta">Follow the build <b aria-hidden="true">↗</b></span>
         </Link>
         <p className="aries-home-hero__credit">ERC imagery · AI cinematic treatment</p>
@@ -183,8 +184,8 @@ export default async function HomePage() {
               <ProgrammeGraphic code={programme.code} />
               {programme.code === '01' ? (
                 <dl className="aries-programme-card__readout">
-                  <div><dt>Place / registered teams</dt><dd>17/124</dd></div>
-                  <div><dt>Score</dt><dd>1492.25 pts</dd></div>
+                  <div><dt>{ERC_QUALIFICATION_STAT.label}</dt><dd>{ERC_QUALIFICATION_STAT.value}</dd></div>
+                  <div><dt>{ERC_FINALS_STAT.label}</dt><dd>{ERC_FINALS_STAT.value}</dd></div>
                   <div><dt>Documentation</dt><dd>4th of 25</dd></div>
                 </dl>
               ) : null}
@@ -212,7 +213,7 @@ export default async function HomePage() {
         </div>
         <div className="aries-home-platform__copy">
           <span className="section-label">HOW WE BUILD / 03</span>
-          <h2>Three engineering stacks. <em>Eight departments.</em></h2>
+          <h2>Three engineering stacks. <em>Seven departments.</em></h2>
           <p>
             Mechanical, electrical and software teams share one vehicle and one weekly design review. Whatever a department builds is proved on the same rover before it goes to the field.
           </p>
@@ -230,10 +231,10 @@ export default async function HomePage() {
           <span className="section-label">PROOF IN THE FIELD / 04</span>
           <h2>LEAP-One made the first leap. ERC 2026 showed us the next one.</h2>
           <p>
-            From 124 registered teams worldwide, 25 qualified for the ERC 2026 finals. We finished 17th on our first attempt, without major sponsorship and with the help of partners who believed in us. That is a beginning to be proud of. Now we are taking everything LEAP-One taught us into Leap-2.
+            We qualified 1st of 124 registered teams, reached the 25-team finals and finished 17th on our first attempt, without major sponsorship and with the help of partners who believed in us. That is a beginning to be proud of. Now we are taking everything LEAP-One taught us into Leap-2.
           </p>
           <div className="aries-home-leap-proof__facts">
-            <span><b>17/124</b> place / registered teams · 25 finalists</span>
+            <span><b>1st/124</b> qualification · <b>17/25</b> finals</span>
             <span><b>04/25</b> documentation · 364.25/400</span>
             <span><b>06/25</b> navigation droning · 265/300</span>
           </div>

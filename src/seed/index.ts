@@ -3,11 +3,12 @@ import path from 'node:path'
 
 import type { Payload } from 'payload'
 
+import { fallbackEvents } from '../lib/events'
 import { fallbackTeam } from '../lib/fallbackTeam'
 import { sponsorNames } from '../lib/sponsorNames'
 import { downloadSeed, gallerySeed, mediaSeed, newsSeed, sponsorSeed } from './news'
 
-type SeedCollection = 'media' | 'news' | 'gallery' | 'downloads' | 'team' | 'sponsors'
+type SeedCollection = 'media' | 'news' | 'gallery' | 'downloads' | 'team' | 'sponsors' | 'events'
 type SeedID = number | string
 
 type SeedDocument = {
@@ -310,8 +311,22 @@ export async function seedPublicContent(payloadInstance: Payload) {
     })
   }
 
+  payload.logger.info('Seeding events…')
+
+  for (const event of fallbackEvents) {
+    // Created once; dates, attendance and visibility edited in Mission Control survive repeated bootstraps.
+    if (await findOne(payload, 'events', 'slug', event.slug)) continue
+    await upsertBySlug(payload, 'events', event.slug, {
+      ...event,
+      isPublic: true,
+      openToPublic: event.openToPublic ?? false,
+      partnerVisibility: event.partnerVisibility ?? false,
+      showTime: event.showTime ?? false,
+    })
+  }
+
   payload.logger.info(
-    `Seed complete: ${mediaSeed.length} media, ${newsSeed.length} news, ${gallerySeed.length} galleries, ${downloadSeed.length} downloads, ${fallbackTeam.length} active team members, and ${sponsorSeed.length} partners.`,
+    `Seed complete: ${mediaSeed.length} media, ${newsSeed.length} news, ${gallerySeed.length} galleries, ${downloadSeed.length} downloads, ${fallbackTeam.length} active team members, ${sponsorSeed.length} partners and ${fallbackEvents.length} events.`,
   )
 }
 

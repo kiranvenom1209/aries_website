@@ -60,6 +60,8 @@ Do **not** say:
 
 ## History vs. current status
 
-The June 2026 qualification stage result — **1st of 124 entries worldwide, 239.75 of 250**
-— is true and stays as history (June news story, partner facts). It is not the site's
-current status anywhere; the current status is the finals result above.
+Since 2026-12-08 the site states both results together, as two separate rankings:
+"1st of 124 teams in ERC 2026 qualification (239.75/250) · 17th of 25 in the finals
+(1492.25/3000)" (`src/lib/ercResult.ts`, rule in `../site-content-rules.md`). The qualification
+first place rests on ERC's June ranking; on this sheet ARES Project has the same 239.75
+(139.75 + 100), so never call it the "highest" or a sole first place.

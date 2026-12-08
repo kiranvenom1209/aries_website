@@ -248,10 +248,10 @@ export type SeedNewsArticle = {
 
 const curatedNewsSeed: SeedNewsArticle[] = [
   {
-    title: 'Our first leap: 17th place from a starting field of 124 teams',
+    title: 'Our first leap: 1st in qualification, 17th of 25 in the ERC 2026 finals',
     slug: 'mission-complete-hsm-aries-space-finishes-17th-of-25-at-the-erc-2026-finals-in-krakow',
     publishedAt: '2026-09-11T12:00:00.000Z',
-    excerpt: 'On our first ERC appearance, HSM Aries finished 17th in the 25-team finals, from 124 registered teams worldwide. Built without major sponsorship, LEAP-One earned 1492.25 points. A proud beginning — and the experience driving Leap-2 forward.',
+    excerpt: 'On our first ERC appearance, HSM Aries qualified 1st of 124 registered teams and finished 17th in the 25-team finals. Built without major sponsorship, LEAP-One earned 1492.25 points. A proud beginning — and the experience driving Leap-2 forward.',
     category: 'competition',
     tags: ['ERC 2026', 'Finals', 'LEAP-One', 'Leap-2', 'Results'],
     featured: true,
@@ -296,7 +296,7 @@ const curatedNewsSeed: SeedNewsArticle[] = [
     body: richText(
       {
         kind: 'paragraph',
-        text: 'Kraków, Poland — LEAP-One competed in the European Rover Challenge 2026 on-site finals, held 4–6 September 2026 at AGH University. From 124 registered teams worldwide, 25 qualified for the finals. HSM Aries.space finished 17th with 1492.25 of 3000 points.',
+        text: 'Kraków, Poland — LEAP-One competed in the European Rover Challenge 2026 on-site finals, held 4–6 September 2026 at AGH University. HSM Aries.space had qualified 1st of 124 registered teams; 25 teams reached the finals. HSM Aries.space finished 17th with 1492.25 of 3000 points.',
       },
       { kind: 'heading', text: 'The scoreboard' },
       {
@@ -332,7 +332,7 @@ const curatedNewsSeed: SeedNewsArticle[] = [
       { kind: 'heading', text: 'The next rover: Leap-2' },
       {
         kind: 'paragraph',
-        text: 'Leap-2 is Project 02 of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.',
+        text: 'Leap-2 is the second rover of the LEAP series and is now in development. Its design priorities come straight from the scoreboard: mass under the allowance from day one, robust autonomous traverse, and serviceable manipulation for maintenance and probing.',
       },
       {
         kind: 'paragraph',
@@ -755,7 +755,7 @@ export const gallerySeed: SeedGallery[] = [
     slug: 'erc-2026-finals',
     description: richText({
       kind: 'paragraph',
-      text: 'LEAP-One at the ERC 2026 on-site finals at AGH in Kraków: the rebuild, the pit tent, the Mars yard, the droning task, the presentation and the team. HSM Aries.space finished 17th in the finals, from a starting field of 124 registered teams.',
+      text: 'LEAP-One at the ERC 2026 on-site finals at AGH in Kraków: the rebuild, the pit tent, the Mars yard, the droning task, the presentation and the team. HSM Aries.space qualified 1st of 124 registered teams and finished 17th of 25 in the finals.',
     }),
     coverImage: 'erc-2026-finals-33-team-with-leap-one-and-flags.jpg',
     items: [

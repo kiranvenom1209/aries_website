@@ -101,7 +101,7 @@ export function DepartmentsGrid({ members }: { members: TeamMember[] }) {
               <span key={spec}>{spec}</span>
             ))}
           </div>
-          <Link aria-label={`View the ${dept.name} team`} className="department-card__link-label" href={`/team#department-${dept.teamCode}`}>View team <span aria-hidden="true">→</span></Link>
+          <Link aria-label={`View the ${dept.name} team`} className="department-card__link-label" href={`/team/leap-one#department-${dept.teamCode}`}>View team <span aria-hidden="true">→</span></Link>
           <div aria-hidden="true" className="department-card__scan" />
         </article>
       ))}

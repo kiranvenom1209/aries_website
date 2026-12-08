@@ -9,17 +9,24 @@ live in `GEMINI.md`; this file is the short list to check before writing copy.
 - The next rover is written exactly **`Leap-2`** — this casing, with the hyphen — in
   source, prose, eyebrows, alt text and tests. No `LEAP-2`, `Leap 2`, `Leap Two`.
 - The previous rover keeps **`LEAP-One`** (the organisers' sheet spells it `LEAPONE`).
-- The LEAP series numbering: LEAP-One is Project 01, Leap-2 is Project 02.
+- Leap-2 is never called "Project 02" (team decision, 2026-12-06): write `Leap-2`, also in
+  uppercase labels and eyebrows (e.g. `NEXT / Leap-2`). LEAP-One may still be called Project 01.
 - Team name in prose: `HSM Aries` / `HSM Aries.space`; on the ERC sheet: `HSM ARIES`.
 
 ## What is current status and what is history
 
-- **Current status:** 17th place at the ERC 2026 finals, from 124 registered teams worldwide; 25 qualified for the finals. 1492.25 pts, Leap-2 in development.
-  This is what the footer pill, hero cards and page intros say.
-- **History, kept but never as status:** the June 2026 qualification, 1st of 124 entries
-  worldwide with 239.75 of 250. It survives in the June news story and as one line in the
-  partner facts. Nothing on the site may read "ERC 2026 QUALIFIED · #1 WORLDWIDE" as the
-  present state.
+- **The result line (team decision 2026-12-08, replaces the 12 September "17/124" wording):**
+  `1st of 124 teams in ERC 2026 qualification (239.75/250) · 17th of 25 in the finals (1492.25/3000)`.
+  Qualification and finals are two separate rankings and are always named separately. Never
+  write "17/124" or "17th … from 124 teams": it mixes the finals place with the registration
+  field. Compact stats: `1st/124` labelled qualification, `17th/25` (or `17/25`) labelled finals.
+  The wording lives in `src/lib/ercResult.ts`; pages import it instead of retyping it.
+- **Caveat on "1st of 124":** on ERC's official finals scoresheet ARES Project has the same
+  qualification score, 239.75 (139.75 report + 100 video). The team chose "1st" on the basis of
+  ERC's June qualification ranking. Never write "highest qualification score" or "sole first";
+  inside detailed finals tables keep "joint-highest in the finals field".
+- Leap-2 is in development; nothing may read "ERC 2026 QUALIFIED · #1 WORLDWIDE" as the present
+  state. Qualification and finals are both past results, stated with their year.
 - Result numbers: use only the figures in `erc-2026/hsm-aries-result.md`, in the wording
   given there. Mass is `−22 / 200`, not a "22-point penalty".
 
@@ -28,6 +35,23 @@ live in `GEMINI.md`; this file is the short list to check before writing copy.
 - No Leap-2 specifications, masses, dimensions, dates, budgets or target competitions.
   "ERC 2027" is unknown as of 2026-09-12. Leap-2 pages state requirements ("what it has
   to do"), never "how" or "by when"; specs are added as they are frozen by the team.
+  Exception (2026-12-08): the progress tracker on `/leap-2` (`progress` in the page) may carry
+  a date per phase, but only a date the team has fixed or reached. Until then the phase shows
+  its status alone. Name the competition phase's event only once the team has entered it.
+- Leap-2 page tone (2026-12-08): the page is read by sponsors. Keep the lessons from ERC 2026,
+  but do not rank LEAP-One below other teams there ("nine teams took the full 200", "the
+  lowest task score on the sheet"). State our own score and what Leap-2 does about it. The
+  finals news story keeps the full comparison; it is a report.
+- Events (`/events`; code list `fallbackEvents` in `src/lib/events.ts`, CMS collection `events`
+  overlaid by slug; team facts as of 2026-12-08): status says what is true. "Registered" only
+  once the entry is sent (Alpine Rover Challenge 2027: registered). ERC 2027 is listed as
+  "Planned" at the team's request; it becomes "Registered" only when the team has entered.
+  ERC 2027 dates are not announced; never fill in a guessed date: `dateNote` stays until the
+  organisers publish them. Attendance only as counted ("50+" at the 18 Nov 2026 talk).
+  Partner page "Upcoming events" lists upcoming events with `partnerVisibility`.
+- Reach figures (`src/lib/reach.ts`, shown on `/partner`): measured numbers only, each with
+  the date it was measured and its source; never estimates. An ERC audience figure only if
+  the organisers publish it. A figure without value and date is not rendered.
 - No ranks for scoreboard lines the site does not already rank without checking
   `erc-2026/scoreboard.json` first.
 
@@ -115,9 +139,11 @@ live in `GEMINI.md`; this file is the short list to check before writing copy.
   Pages use `pageMetadata()` with their own `path`. CMS news and team profiles reach the
   sitemap, `/feed.xml`, `/llms.txt` and `/llms-full.txt` on their own.
 
-## Team messaging update — 12 September 2026
+## Team messaging update — 12 September 2026 (result wording superseded 2026-12-08)
 
-Lead with the full entry-field context: “17th place, from a starting field of 124 registered teams”. A compact 17/124 statistic must be labelled “place / registered teams” with 25 finalists explained nearby. Do not call this an independently issued world ranking across 124 scored finalists. Keep official finals and task-score denominators at 25 in detailed tables. ERC confirms the 124 entry count: https://roverchallenge.eu/teams/ .
+The 12 September "17th place, from a starting field of 124 registered teams" / "17/124" wording is
+replaced by the result line above. Still valid: keep official finals and task-score denominators at
+25 in detailed tables; ERC confirms the 124 entry count: https://roverchallenge.eu/teams/ .
 
 The team describes this as its first ERC appearance, achieved without major sponsorship. Celebrate the debut, acknowledge existing partners, and frame Leap-2 as the next step. Avoid “not the finish we wanted”. Do not erase field results or score data.
 

@@ -5,10 +5,12 @@ import { CustomSelect } from '@/components/CustomSelect'
 import { SiteForm } from '@/components/SiteForm'
 import { JsonLd } from '@/components/JsonLd'
 import { PageShell } from '@/components/PageShell'
+import { leapTwoCrew } from '@/lib/crews'
+import { ERC_FINALS_STAT, ERC_QUALIFICATION_STAT } from '@/lib/ercResult'
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '@/lib/seo'
 
 const DESCRIPTION =
-  'Join HSM Aries at Hochschule Schmalkalden and build Leap-2: eight student departments across mechanical, electrical, software, autonomy, drone and science.'
+  'Join HSM Aries at Hochschule Schmalkalden and build Leap-2: seven student departments across mechanical, electrical, software, autonomy, drone and science.'
 
 export const metadata: Metadata = pageMetadata({
   description: DESCRIPTION,
@@ -19,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const crewPath = [
-  ['01', 'Find your department', 'Choose one of eight departments, from drivetrain and electronics to autonomy, payload and outreach.'],
+  ['01', 'Find your department', 'Choose one of seven departments, from drivetrain and electronics to autonomy, payload and outreach.'],
   ['02', 'Build with the crew', 'Turn ideas into hardware and software in the workshop with a multidisciplinary team.'],
   ['03', 'Prove it in the field', 'Test, iterate and take the rover into a live European Rover Challenge campaign.'],
 ]
@@ -39,8 +41,9 @@ export default function JoinPage() {
           <h1>Bring the curiosity.<br /><em>Build the rover.</em></h1>
           <p className="conversion-hero__summary">HSM Aries is for students who want to make space robotics real — in CAD, code, the workshop and the field.</p>
           <div className="conversion-hero__metrics" aria-label="Crew recruitment facts">
-            <span><strong>08</strong>departments</span>
-            <span><strong>17/124</strong>Place / registered teams · 25 finalists</span>
+            <span><strong>{String(leapTwoCrew.departments.length).padStart(2, '0')}</strong>Leap-2 departments</span>
+            <span><strong>{ERC_QUALIFICATION_STAT.value}</strong>{ERC_QUALIFICATION_STAT.label} · ERC 2026</span>
+            <span><strong>{ERC_FINALS_STAT.value}</strong>{ERC_FINALS_STAT.label} · ERC 2026</span>
             <span><strong>Leap-2</strong>in development</span>
           </div>
         </div>
@@ -58,7 +61,7 @@ export default function JoinPage() {
             </div>
             <div>
               <dt>Next rover</dt>
-              <dd>Leap-2 · Project 02 of the LEAP series, in development</dd>
+              <dd>Leap-2 · the second rover of the LEAP series, in development</dd>
             </div>
           </dl>
         </div>
@@ -76,7 +79,7 @@ export default function JoinPage() {
 
       <section className="conversion-form-section conversion-form-section--join" aria-labelledby="join-form-title">
         <header className="conversion-form-section__header">
-          <span className="hero__eyebrow">Crew intake // Project 02</span>
+          <span className="hero__eyebrow">Crew intake // Leap-2</span>
           <h2 id="join-form-title">Apply to<br /><em>the crew.</em></h2>
           <p>There is no perfect CV for a rover team. Tell us what interests you, what you have tried and where you want to learn.</p>
           <div className="conversion-form-section__location">
@@ -113,11 +116,10 @@ export default function JoinPage() {
               id="join-division"
               name="division-preference"
               options={[
-                { label: 'Mechanical & Drivetrain', value: 'Mechanical & Drivetrain', detail: 'Chassis, 6-wheel suspension, CAD / FEA and 3D print' },
+                { label: 'Mechanical & Drivetrain', value: 'Mechanical & Drivetrain', detail: 'Chassis, suspension, drill and manipulator, CAD / FEA and 3D print' },
                 { label: 'Electrical & Power Systems', value: 'Electrical & Power Systems', detail: 'Custom PCBs, motor drives and power distribution' },
                 { label: 'Software & Autonomy', value: 'Software & Autonomy', detail: 'ROS 2, RealSense perception, EKF and path planning' },
                 { label: 'Communications & RF', value: 'Communications & RF', detail: 'AirMAX TDMA, ELRS backup and base station dashboard' },
-                { label: 'Drill & Manipulator', value: 'Drill & Manipulator', detail: '6-DoF inverse kinematics and sampling auger' },
                 { label: 'Astroflight (AQUILA UAV)', value: 'Astroflight (AQUILA UAV)', detail: 'Reconnaissance UAV, orthomosaic mapping and rover-drone telemetry' },
                 { label: 'Scientific Payload', value: 'Science & Astrobiology', detail: 'Spectroscopy, chemical assays and life detection' },
                 { label: 'Mission Resources & Outreach', value: 'Media, Sponsorship & Ops', detail: 'Logistics, video, partner relations and outreach' },

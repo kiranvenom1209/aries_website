@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     news: News;
+    events: Event;
     media: Media;
     gallery: Gallery;
     team: Team;
@@ -84,6 +85,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     news: NewsSelect<false> | NewsSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     gallery: GallerySelect<false> | GallerySelect<true>;
     team: TeamSelect<false> | TeamSelect<true>;
@@ -280,6 +282,64 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Upcoming and past events. Past events stay on the page as a record; add the measured attendance once an event is over.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  /**
+   * URL-safe identifier. Generated from the title when left empty.
+   */
+  slug: string;
+  kind: 'competition' | 'demo' | 'talk' | 'workshop' | 'exhibition' | 'visit';
+  /**
+   * Shown on upcoming events. Use "Planned" until the entry is actually sent.
+   */
+  status: 'confirmed' | 'registered' | 'planned';
+  /**
+   * Also the sort order. If the date is not fixed yet, pick a likely one and fill in "Date note".
+   */
+  startsAt: string;
+  /**
+   * For events over several days.
+   */
+  endsAt?: string | null;
+  showTime?: boolean | null;
+  /**
+   * Shown instead of the date while it is not fixed, e.g. "December 2026 · dates to be announced". Leave empty once the date is fixed.
+   */
+  dateNote?: string | null;
+  location?: string | null;
+  summary?: string | null;
+  /**
+   * Past events only, and only a counted number (e.g. "50+"), never an estimate.
+   */
+  attendance?: string | null;
+  /**
+   * Event website or a news story path such as /news/…
+   */
+  link?: string | null;
+  /**
+   * Defaults to "Event website" or "Read the story".
+   */
+  linkLabel?: string | null;
+  openToPublic?: boolean | null;
+  /**
+   * Sign-up link for open events. Empty: visitors register by email with the team contact.
+   */
+  registrationUrl?: string | null;
+  /**
+   * Upcoming events with this ticked are listed on the partner page.
+   */
+  partnerVisibility?: boolean | null;
+  isPublic?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Build public event albums by choosing a cover and grouping related images or videos.
@@ -501,6 +561,8 @@ export interface FormSubmission {
   surname?: string | null;
   email: string;
   company?: string | null;
+  phone?: string | null;
+  partnershipLevel?: string | null;
   partnershipScope?: string | null;
   studyProgram?: string | null;
   semester?: string | null;
@@ -669,6 +731,10 @@ export interface PayloadLockedDocument {
         value: number | News;
       } | null)
     | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -770,6 +836,31 @@ export interface NewsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  kind?: T;
+  status?: T;
+  startsAt?: T;
+  endsAt?: T;
+  showTime?: T;
+  dateNote?: T;
+  location?: T;
+  summary?: T;
+  attendance?: T;
+  link?: T;
+  linkLabel?: T;
+  openToPublic?: T;
+  registrationUrl?: T;
+  partnerVisibility?: T;
+  isPublic?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -922,6 +1013,8 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
   surname?: T;
   email?: T;
   company?: T;
+  phone?: T;
+  partnershipLevel?: T;
   partnershipScope?: T;
   studyProgram?: T;
   semester?: T;

@@ -7,6 +7,7 @@ import { MagneticLink } from '@/components/MagneticLink'
 import { ProjectHero, ProjectNavigation, ProjectHeading } from '@/components/RoverProject'
 import { PageShell } from '@/components/PageShell'
 import { PartnersBand } from '@/components/PartnersBand'
+import { leapTwoCrew } from '@/lib/crews'
 import type { GalleryImage } from '@/lib/gallery'
 import { breadcrumbJsonLd, pageMetadata, serializeJsonLd } from '@/lib/seo'
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
   image: '/media/leap-2-concept-v3.jpg',
   imageAlt: 'AI-generated design concept for the larger six-wheel Leap-2 rover',
   path: '/leap-2',
-  title: 'Leap-2 — Project 02, LEAP Rovers',
+  title: 'Leap-2 — LEAP Rovers',
 })
 
 const finalsStoryHref =
@@ -57,14 +58,14 @@ const tradeStudies = [
     score: '66',
     max: '/ 340',
     happened:
-      'On the rain day the arm ran wrapped in protective plastic under an umbrella. The maintenance task scored 66 of 340.',
+      'The gripper worked the switches on the maintenance panel; on the rain day the arm ran wrapped in protective plastic under an umbrella. The maintenance task scored 66 of 340.',
     requirement:
       'Carry a manipulator that can be serviced in the pit and operated on the panel, rain included.',
     photo: {
-      alt: 'On the rain day LEAP-One works the rocky terrain under an umbrella with its arm wrapped in protective plastic.',
-      position: '50% 66%',
-      positionNarrow: '50% 64%',
-      src: '/media/erc-2026-finals-22-rain-day-umbrella.jpg',
+      alt: 'LEAP-One’s gripper operates the switches on the ERC maintenance panel.',
+      position: '50% 40%',
+      positionNarrow: '50% 40%',
+      src: '/media/erc-2026-finals-21-gripper-on-maintenance-panel.jpg',
     },
   },
   {
@@ -73,7 +74,7 @@ const tradeStudies = [
     score: '−22',
     max: '/ 200',
     happened:
-      'The chassis was rebuilt on the pavement before the first run. LEAP-One was over the mass allowance and scored −22 on a line worth up to 200 points — nine teams took the full 200; no other team went negative.',
+      'We rebuilt the chassis on site before the first run, and Leap-2 is designed for faster assembly. LEAP-One was over the mass allowance and scored −22 of 200 on the mass line. Leap-2 is designed against a full-rover mass budget from day one.',
     requirement: 'Sit under the ERC allowance at the first design review, not after the build.',
     photo: {
       alt: 'A team member fastens the suspension of the bare LEAP-One chassis on the pavement with a hex key set beside it.',
@@ -87,14 +88,13 @@ const tradeStudies = [
     task: 'Probing',
     score: '12',
     max: '/ 240',
-    happened:
-      'The gripper worked the switches on the maintenance panel, but the probing task closed at 12 of 240 — the lowest task score on the sheet.',
+    happened: 'The probing task closed at 12 of 240.',
     requirement: 'Run a probing workflow that is rehearsed before the field, not improvised in it.',
     photo: {
-      alt: 'LEAP-One’s gripper operates the switches on the ERC maintenance panel.',
-      position: '50% 40%',
-      positionNarrow: '50% 40%',
-      src: '/media/erc-2026-finals-21-gripper-on-maintenance-panel.jpg',
+      alt: 'LEAP-One drives across the gravel of the Mars yard with its arm and gripper raised.',
+      position: '50% 50%',
+      positionNarrow: '50% 85%',
+      src: '/media/erc-2026-finals-54-leap-one-probing-arm.jpg',
     },
   },
 ]
@@ -125,6 +125,22 @@ const fieldRecord: GalleryImage[] = [
     src: '/media/erc-2026-finals-05-chassis-rebuild-wiring.jpg',
   },
 ]
+
+/**
+ * Where Leap-2 stands. Team-owned facts: set `date` only to a date the team has fixed or reached
+ * (e.g. 'Sep 2026'); a phase without one shows its status alone. Move `current` along as the build goes.
+ */
+const progress: Array<{ date: string | null; phase: string; status: 'current' | 'done' | 'next' }> = [
+  { date: null, phase: 'Concept', status: 'done' },
+  { date: null, phase: 'Design', status: 'current' },
+  { date: null, phase: 'Build', status: 'next' },
+  { date: null, phase: 'Test', status: 'next' },
+  { date: null, phase: 'Competition', status: 'next' },
+]
+const progressLabel = { current: 'Now', done: 'Done', next: 'Upcoming' } as const
+
+const departmentWords = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+const departmentCount = departmentWords[leapTwoCrew.departments.length] ?? String(leapTwoCrew.departments.length)
 
 const breadcrumbs = breadcrumbJsonLd([
   { name: 'Home', path: '/' },
@@ -206,6 +222,27 @@ export default function LeapTwoPage() {
             { href: '#field-record', label: 'Field evidence' },
           ]}
         />
+        <section aria-labelledby="progress-title" className="project-progress" id="progress">
+          <p className="project-kicker" id="progress-title">
+            Build progress
+          </p>
+          <ol className="project-progress__steps">
+            {progress.map((step, index) => (
+              <li
+                aria-current={step.status === 'current' ? 'step' : undefined}
+                className={`project-progress__step is-${step.status}`}
+                key={step.phase}
+              >
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{step.phase}</strong>
+                <small>
+                  {progressLabel[step.status]}
+                  {step.date ? ` · ${step.date}` : null}
+                </small>
+              </li>
+            ))}
+          </ol>
+        </section>
         <section className="project-section" id="concept">
           <ProjectHeading label="01 / CONCEPT STUDY" title="More rover." accent="Less dead weight.">
             <p>
@@ -222,7 +259,7 @@ export default function LeapTwoPage() {
               height={160}
             />
             <div>
-              <p className="project-kicker">HSM ARIES / PROJECT 02</p>
+              <p className="project-kicker">HSM ARIES / Leap-2</p>
               <h3>
                 A new mission.
                 <br />
@@ -429,7 +466,7 @@ export default function LeapTwoPage() {
             <em>needs your ideas.</em>
           </h2>
           <p>
-            Eight departments. One shared platform. Help turn the design brief into the next LEAP
+            {departmentCount} departments. One shared platform. Help turn the design brief into the next LEAP
             rover.
           </p>
           <div className="project-actions">

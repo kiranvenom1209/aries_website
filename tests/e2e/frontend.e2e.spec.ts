@@ -9,7 +9,7 @@ test.describe('Frontend', () => {
 
     // Check achievement stats
     const proofFacts = page.locator('.aries-home-leap-proof__facts').first()
-    await expect(proofFacts).toContainText('17/124')
+    await expect(proofFacts).toContainText('1st/124')
 
     // Check nav links
     await expect(page.getByRole('link', { name: 'Mission' }).first()).toBeVisible()
@@ -23,7 +23,8 @@ test.describe('Frontend', () => {
     await page.goto('http://localhost:3000')
     const status = page.locator('.site-footer__status')
     await expect(status).toContainText('Leap-2')
-    await expect(status).toContainText('17th place')
+    await expect(status).toContainText('1st/124 qualification')
+    await expect(status).toContainText('17th/25 finals')
   })
 
   test('can navigate to LEAP-One page', async ({ page }) => {
@@ -67,7 +68,22 @@ test.describe('Frontend', () => {
     await expect(heading).toContainText('no passengers.')
     await expect(page.locator('.principal-advisors')).toBeVisible()
     await expect(page.locator('.mentor-council')).toBeVisible()
-    await expect(page.locator('.department-manifest').first()).toBeVisible()
+    await expect(page.locator('.rover-crew-card')).toHaveCount(2)
+  })
+
+  test('LEAP-One crew page lists project command and all eight departments', async ({ page }) => {
+    await page.goto('http://localhost:3000/team/leap-one')
+    await expect(page.locator('h1').first()).toContainText('LEAP-One')
+    await expect(page.locator('#project-command')).toBeVisible()
+    await expect(page.locator('.department-manifest')).toHaveCount(8)
+  })
+
+  test('Leap-2 crew page lists its seven departments', async ({ page }) => {
+    await page.goto('http://localhost:3000/team/leap-2')
+    await expect(page.locator('h1').first()).toContainText('Leap-2')
+    await expect(page.locator('#project-command')).toBeVisible()
+    await expect(page.locator('.department-manifest')).toHaveCount(7)
+    await expect(page.locator('.department-manifest .roster-person').first()).toBeVisible()
   })
 
   test('can navigate to News page and view stories', async ({ page }) => {
@@ -98,6 +114,15 @@ test.describe('Frontend', () => {
     const heading = page.locator('h1').first()
     await expect(heading).toContainText('Start with a')
     await expect(page.locator('form.contact-form')).toBeVisible()
+  })
+
+  test('events page lists upcoming events with ERC 2027 as planned', async ({ page }) => {
+    await page.goto('http://localhost:3000/events')
+    await expect(page.locator('h1').first()).toContainText('Where to')
+    const upcoming = page.locator('.events-section').first()
+    await expect(upcoming.getByRole('heading', { name: 'Alpine Rover Challenge 2027' })).toBeVisible()
+    const erc = upcoming.locator('.events-list__item', { hasText: 'European Rover Challenge 2027' })
+    await expect(erc.locator('.events-badge--planned')).toHaveText('Planned')
   })
 
   test('can navigate to branded login page', async ({ page }) => {
@@ -132,7 +157,7 @@ test.describe('Frontend', () => {
   test('can open the ERC 2026 finals story and expand its Evidence Locker in a modal', async ({ page }) => {
     await page.goto('http://localhost:3000/news/mission-complete-hsm-aries-space-finishes-17th-of-25-at-the-erc-2026-finals-in-krakow')
     const heading = page.locator('h1').first()
-    await expect(heading).toContainText('17th place')
+    await expect(heading).toContainText('17th of 25')
 
     // Click on the first Evidence Locker image
     const deckButton = page.locator('.mission-story__deck-asset').first()

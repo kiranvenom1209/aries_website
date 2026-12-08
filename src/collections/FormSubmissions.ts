@@ -70,7 +70,14 @@ export const FormSubmissions: CollectionConfig = {
     { name: 'surname', type: 'text', admin: readOnly },
     { name: 'email', type: 'email', required: true, admin: readOnly },
     { name: 'company', type: 'text', admin: { ...readOnly, condition: (data) => data?.form === 'partnership-enquiry' } },
+    { name: 'phone', type: 'text', admin: { ...readOnly, condition: (data) => data?.form === 'partnership-enquiry' } },
     {
+      name: 'partnershipLevel',
+      type: 'text',
+      admin: { ...readOnly, condition: (data) => data?.form === 'partnership-enquiry' },
+    },
+    {
+      // Earlier partner enquiries (before 2026-12-08) asked for a scope; kept so their answers stay readable.
       name: 'partnershipScope',
       type: 'text',
       admin: { ...readOnly, condition: (data) => data?.form === 'partnership-enquiry' },
