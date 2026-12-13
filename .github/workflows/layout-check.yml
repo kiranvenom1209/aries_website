@@ -1,0 +1,62 @@
+# Layout check: every public page at phone, tablet and desktop widths, plus the phone menu, must have no
+# overlapping, covered or cut-off text (tests/e2e/layout.e2e.spec.ts). Runs on every pull request into main, so a
+# layout regression shows up on the PR before it is merged and goes live on the Pi.
+#
+# It runs on GitHub's own machines only and deploys nothing. Locally: `npm run dev`, then `npm run test:layout`.
+name: Layout check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: layout-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DEPLOY_TARGET: node
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      PAYLOAD_SECRET: layout-check-only
+      # Empty database: pages render from the code's fallback content, as on a fresh build.
+      DATABASE_URL: file:./layout-check.db
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Start the site
+        run: |
+          npx next start --port 3000 > next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3000/ && exit 0
+            sleep 2
+          done
+          cat next-start.log
+          exit 1
+      - name: Layout test
+        run: npm run test:layout
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-report
+          path: |
+            test-results/
+            next-start.log
+          retention-days: 14

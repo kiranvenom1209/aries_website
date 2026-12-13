@@ -259,6 +259,29 @@ html.preloader-skip .site-preloader {
     visibility: visible;
   }
 
+  /* The open drawer is taller than most phone screens. Flex centering pushed its overflow above
+     the top edge, behind the logo, where "About us" could not be scrolled to. Start at the top,
+     scroll inside the drawer, and keep a sticky strip under the logo and close button so
+     scrolled links never slide beneath them (tests/e2e/layout.e2e.spec.ts guards this). */
+  .site-nav {
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 0;
+    scroll-padding-top: calc(var(--site-header-height) + 12px);
+  }
+
+  .site-nav::before {
+    background: #020507;
+    content: "";
+    flex: none;
+    height: var(--site-header-height);
+    margin: 0 calc(-1 * var(--page-pad)) 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
   /* Desktop hover/focus centering must not move the in-flow mobile submenu. */
   .site-nav.is-open .site-nav__group .site-nav__menu {
     transform: none;
