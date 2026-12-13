@@ -37,6 +37,27 @@ export type NewsStory = {
 
 const sourceNews: NewsStory[] = [
   {
+    "slug": "leap-one-demo-and-team-presentation-at-the-international-engineering-week-2026",
+    "title": "LEAP-One demo and team presentation at the International Engineering Week 2026",
+    "excerpt": "Vighnesh Madhav Deshmukh, Priyam Bhatnagar, Anish Paul and Ana Clara Maia Felippe presented HSM Aries, our ERC 2026 campaign and the AQUILA drone at the International Engineering Week 2026, and showed LEAP-One live.",
+    "seoDescription": "HSM Aries at the International Engineering Week 2026 at Hochschule Schmalkalden: a live demo of the LEAP-One rover and a team presentation on ERC 2026 and the AQUILA drone.",
+    "publishedAt": "2026-12-13T12:00:00.000Z",
+    "category": "Outreach",
+    "image": "/media/iew-2026-01-leap-one-demo-in-the-robotics-lab.jpg",
+    "imageAlt": "Students crowd around LEAP-One as a team member explains the rover during the live demo at the International Engineering Week 2026.",
+    "mediaDeck": [
+      { "alt": "A team member presents the European Rover Challenge 2026 in the lecture hall, with the ERC slide on the screen behind him.", "url": "/media/iew-2026-02-erc-2026-talk-in-the-lecture-hall.jpg", "caption": "The presentation opens with the European Rover Challenge 2026 in Kraków." },
+      { "alt": "The presenters stand in front of a slide titled 'How Aquila started' in the lecture hall.", "url": "/media/iew-2026-03-aquila-drone-talk.jpg", "caption": "How AQUILA started: the drone built with HSM Zenith for the ERC droning task." }
+    ],
+    "body": [
+      "On Friday, 11 December, HSM Aries gave a live demo and a presentation at the International Engineering Week 2026 at Hochschule Schmalkalden. Vighnesh Madhav Deshmukh, Priyam Bhatnagar, Anish Paul and Ana Clara Maia Felippe presented the team.",
+      "The presentation covered the European Rover Challenge 2026 at AGH University in Kraków, where LEAP-One qualified 1st of 124 registered teams and finished 17th in the 25-team finals. It also told the story of AQUILA, the drone we developed with HSM Zenith, Hochschule Schmalkalden's aeronautical division, for the ERC navigation droning task.",
+      "At the demo, students gathered around LEAP-One, the rover that competed in Kraków, to see it up close and ask the team about it.",
+      "It was our second talk on campus this term, after the presentation to Master's students on 18 November. Thank you to the organisers of the International Engineering Week for having us.",
+      "Next on the events page: the three-day ROS workshop, open to participants from outside the team. Leap-2, our second rover, is in development."
+    ]
+  },
+  {
     "slug": "live-demo-and-talk-at-the-international-engineering-week-2026",
     "title": "Live demo and talk at the International Engineering Week 2026",
     "excerpt": "On Friday, 11 December, at 12:00, HSM Aries gives a live demo and a presentation at the International Engineering Week 2026 at Hochschule Schmalkalden. A three-day ROS workshop, open to participants from outside the team, follows.",
@@ -62,8 +83,8 @@ const sourceNews: NewsStory[] = [
     "imageAlt": "The full team lines up outside the AGH building with the German and Thuringian flags, LEAP-One and the quadcopter at the centre.",
     "body": [
       "HSM Aries has formed the crew for Leap-2, the second rover of the LEAP series. Nineteen new members join fourteen people from the LEAP-One crew that competed at the ERC 2026 finals in Kraków, bringing the Leap-2 crew to 33.",
-      "Mechanical & Drivetrain welcomes Ujjawal Agarwal, Abhishek Gandhe, Ana Clara Maia Felippe, Yashraj Vijay Sharma, Nirmit, Sarveshwar Thirukkattupalli Mageshkumar and Anushka Rajoria.",
-      "Electrical & Power Systems welcomes Mikhail Kuznestov, Kingshuk Maji, Vedant Vinayak Sapre, Nimish Naik, Ajay Thapaliya and Vishnu Vardhan Muniganti.",
+      "Mechanical & Drivetrain welcomes Ujjawal Agarwal, Abhishek Gandhe, Ana Clara Maia Felippe, Yashraj Vijay Sharma, Nirmit Amit Jasani, Sarveshwar Thirukkattupalli Mageshkumar and Anushka Rajoria.",
+      "Electrical & Power Systems welcomes Mikhail Kuznetsov, Kingshuk Maji, Vedant Vinayak Sapre, Nimish Naik, Ajay Thapaliya and Vishnu Vardhan Muniganti.",
       "Software & Autonomy welcomes Preksha Dankhara, Aayush Desai, Hamid Azim Shah, Ayaan Afridi and Aditya Shrivastava.",
       "Scientific Payload welcomes Anurag, joined by Anushka Rajoria and Vishnu Vardhan Muniganti. Vishnu also works in Communications & RF.",
       "Harsha Vardhan Raju Gottimukkala leads the Leap-2 project and also takes on Mission Resources & Outreach. Brahama Teja Naroju, who led Mechanical and the manipulator on LEAP-One, leads Mechanical & Drivetrain as a mentor. Ayan Akbar Ali stays Electrical Lead, Vighnesh Madhav Deshmukh Communication Lead and Rahul Khandait Drone Lead. Priyam Bhatnagar, a software and navigation engineer on LEAP-One, is the new Software Lead.",

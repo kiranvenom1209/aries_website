@@ -13,7 +13,19 @@
  * full portrait card linking to /team/<slug> with no code change.
  * image: portrait for a name-only entry (a published profile's own portrait always wins).
  */
-export type CrewEntry = { image?: string; lead?: boolean; name?: string; primary?: boolean; role: string; slug: string }
+export type CrewEntry = {
+  image?: string
+  lead?: boolean
+  name?: string
+  primary?: boolean
+  /** Crews with their own insignia (Leap-2): the rank shown at this listing. Set by the team, never inferred. */
+  rank?: CrewRank
+  role: string
+  slug: string
+}
+
+/** Ranks with Leap-2 insignia. LEAP-One ranks still come from each profile (`TeamMember.rank`). */
+export type CrewRank = 'Advisor' | 'Captain' | 'Chief of Mission Control' | 'Commander' | 'Mentor'
 
 /** A subsystem inside a department, e.g. Drill under Mechanical. Shown as its own block within the department. */
 export type CrewSubsystem = {
@@ -36,8 +48,14 @@ export type CrewDepartment = {
 }
 
 export type Crew = {
-  commander: { label: string; role: string; slug: string }
+  /** ranks: insignia shown with the project commander, in order (crews with `insignia` only). */
+  commander: { label: string; ranks?: CrewRank[]; role: string; slug: string }
   departments: CrewDepartment[]
+  /**
+   * The crew's own rank insignia. When set, a badge is shown only where an entry carries `rank` (and is `primary`);
+   * profile ranks are ignored on this crew's page. Without it, the profile's rank insignia is shown at primary posts.
+   */
+  insignia?: Record<CrewRank, string>
   /** Page path, e.g. /team/leap-one. */
   path: string
   /** Rover name exactly as written in prose: `LEAP-One`, `Leap-2`. */
@@ -163,7 +181,20 @@ export const leapOneCrew: Crew = {
 }
 
 
-const LEAP_2_BADGE = '/media/leap-2-mission-badge.png'
+/** Leap-2 rank insignia (team artwork, 2026-12-09). Advisor and Mentor are also shown on the /team hub. */
+export const LEAP_2_INSIGNIA: Record<CrewRank, string> = {
+  Advisor: '/media/leap-2-rank-advisor.png',
+  Captain: '/media/leap-2-rank-captain.png',
+  'Chief of Mission Control': '/media/leap-2-rank-chief-of-mission-control.png',
+  Commander: '/media/leap-2-rank-commander.png',
+  Mentor: '/media/leap-2-rank-mentor.png',
+}
+
+/**
+ * Leap-2 department patch (team artwork, 2026-12-09). The path is written out in full: the responsive-image script
+ * only finds literal /media/ paths.
+ */
+const leapTwoBadge = (badge: string, label: string) => ({ badge, badgeAlt: `Leap-2 ${label} badge` })
 
 /**
  * Leap-2 roster as given by the team. Members without a profile yet carry `name` (see CrewEntry). Their role is
@@ -175,22 +206,24 @@ const VISHNU = crewMember('Vishnu Vardhan Muniganti', 'vishnu-vardhan-muniganti'
 const ANUSHKA = crewMember('Anushka Rajoria', 'anushka-rajoria', '/media/leap2-crew-anushka-rajoria.jpg')
 
 export const leapTwoCrew: Crew = {
-  commander: { label: 'Leap-2 PROJECT COMMANDER', role: 'Team Lead Leap-2', slug: COMMANDER_SLUG },
+  // Ranks as set by the team on 2026-12-13: Harsha Commander and, for now, Chief of Mission Control; Brahama Teja
+  // Mentor; Ayan, Priyam, Vighnesh and Rahul Captain.
+  commander: { label: 'Leap-2 PROJECT COMMANDER', ranks: ['Commander', 'Chief of Mission Control'], role: 'Team Lead Leap-2', slug: COMMANDER_SLUG },
+  insignia: LEAP_2_INSIGNIA,
   path: '/team/leap-2',
   rover: 'Leap-2',
   departments: [
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-mechanical-drivetrain.png', 'Mechanical & Drivetrain'),
       code: 'MECH',
       label: 'Mechanical & Drivetrain',
       members: [
-        { primary: true, role: 'Mechanical Lead (Mentor)', slug: 'brahama-teja-naroju' },
+        { primary: true, rank: 'Mentor', role: 'Mechanical Lead (Mentor)', slug: 'brahama-teja-naroju' },
         crewMember('Ujjawal Agarwal', 'ujjawal-agarwal', '/media/leap2-crew-ujjawal-agarwal.jpg'),
         crewMember('Abhishek Gandhe', 'abhishek-gandhe', '/media/leap2-crew-abhishek-gandhe.jpg'),
         crewMember('Ana Clara Maia Felippe', 'ana-clara-maia-felippe', '/media/leap2-crew-ana-clara-maia-felippe.jpg'),
         crewMember('Yashraj Vijay Sharma', 'yashraj-vijay-sharma', '/media/leap2-crew-yashraj-vijay-sharma.jpg'),
-        crewMember('Nirmit', 'nirmit', '/media/leap2-crew-nirmit.jpg'),
+        crewMember('Nirmit Amit Jasani', 'nirmit-amit-jasani', '/media/leap2-crew-nirmit-amit-jasani.jpg'),
         crewMember('Sarveshwar Thirukkattupalli Mageshkumar', 'sarveshwar-thirukkattupalli-mageshkumar', '/media/leap2-crew-sarveshwar-thirukkattupalli-mageshkumar.jpg'),
         ANUSHKA,
       ],
@@ -202,13 +235,12 @@ export const leapTwoCrew: Crew = {
       //   ],
     },
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-electrical-power-systems.png', 'Electrical & Power Systems'),
       code: 'ELEC',
       label: 'Electrical & Power Systems',
       members: [
-        { primary: true, role: 'Electrical Lead', slug: 'ayan-akbar-ali' },
-        crewMember('Mikhail Kuznestov', 'mikhail-kuznestov', '/media/leap2-crew-mikhail-kuznestov.jpg'),
+        { primary: true, rank: 'Captain', role: 'Electrical Lead', slug: 'ayan-akbar-ali' },
+        crewMember('Mikhail Kuznetsov', 'mikhail-kuznetsov', '/media/leap2-crew-mikhail-kuznetsov.jpg'),
         crewMember('Kingshuk Maji', 'kingshuk-maji', '/media/leap2-crew-kingshuk-maji.jpg'),
         crewMember('Vedant Vinayak Sapre', 'vedant-vinayak-sapre', '/media/leap2-crew-vedant-vinayak-sapre.jpg'),
         crewMember('Nimish Naik', 'nimish-naik', '/media/leap2-crew-nimish-naik.jpg'),
@@ -220,12 +252,11 @@ export const leapTwoCrew: Crew = {
       ],
     },
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-software-autonomy.png', 'Software & Autonomy'),
       code: 'SOFT',
       label: 'Software & Autonomy',
       members: [
-        { lead: true, primary: true, role: 'Software Lead', slug: 'priyam-bhatnagar' },
+        { lead: true, primary: true, rank: 'Captain', role: 'Software Lead', slug: 'priyam-bhatnagar' },
         { role: 'Software & Perception Engineer', slug: 'mukul-bimbra' },
         { role: 'Software Engineer', slug: 'vighnesh-madhav-deshmukh' },
         { role: 'Drone Software Engineer', slug: 'anish-paul' },
@@ -238,29 +269,26 @@ export const leapTwoCrew: Crew = {
       ],
     },
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-communications-rf.png', 'Communications & RF'),
       code: 'COMM',
       label: 'Communications & RF',
       members: [
-        { primary: true, role: 'Communication Lead', slug: 'vighnesh-madhav-deshmukh' },
+        { primary: true, rank: 'Captain', role: 'Communication Lead', slug: 'vighnesh-madhav-deshmukh' },
         VISHNU,
       ],
     },
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-astroflight-uav.png', 'Astroflight (UAV)'),
       code: 'ASTRO',
       label: 'Astroflight (UAV)',
       members: [
-        { primary: true, role: 'Drone Lead', slug: 'rahul-khandait' },
+        { primary: true, rank: 'Captain', role: 'Drone Lead', slug: 'rahul-khandait' },
         { role: 'UAV Systems Engineer', slug: 'harsh-mistry' },
         { role: 'Drone Software Engineer', slug: 'anish-paul' },
       ],
     },
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-scientific-payload.png', 'Scientific Payload'),
       code: 'SCI',
       label: 'Scientific Payload',
       // No lead named yet for Leap-2.
@@ -272,11 +300,10 @@ export const leapTwoCrew: Crew = {
       ],
     },
     {
-      badge: LEAP_2_BADGE,
-      badgeAlt: 'Leap-2 mission badge',
+      ...leapTwoBadge('/media/leap-2-mission-resources-outreach.png', 'Mission Resources & Outreach'),
       code: 'MRO',
       label: 'Mission Resources & Outreach',
-      members: [{ primary: true, role: 'MRO Lead', slug: COMMANDER_SLUG }],
+      members: [{ primary: true, rank: 'Commander', role: 'MRO Lead', slug: COMMANDER_SLUG }],
     },
   ],
 }

@@ -5,7 +5,7 @@ export const SITE_URL = 'https://hsmaries.space'
 /** Public contact address shown on /contact; reused by the Organization JSON-LD. */
 export const SITE_EMAIL = 'hsmariesleapone@gmail.com'
 /** Last content change to the static routes — bump it when a static page changes (sitemap lastmod). */
-export const SITE_UPDATED = '2026-09-28'
+export const SITE_UPDATED = '2026-12-13'
 export const DEFAULT_DESCRIPTION =
   'Student planetary-rover team at Hochschule Schmalkalden. LEAP-One competed at the ERC 2026 finals in Kraków; Leap-2, the next rover, is in development.'
 export const DEFAULT_SOCIAL_IMAGE = '/media/og/home.jpg'

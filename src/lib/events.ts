@@ -42,6 +42,8 @@ export const EVENT_STATUS_LABEL: Record<EventStatus, string> = {
 }
 
 export const IEW_STORY_SLUG = 'live-demo-and-talk-at-the-international-engineering-week-2026'
+/** Recap of the IEW demo and presentation (11 Dec 2026); the event links here now that it is past. */
+export const IEW_RECAP_STORY_SLUG = 'leap-one-demo-and-team-presentation-at-the-international-engineering-week-2026'
 
 /**
  * Code list of events (team facts as of 2026-12-08). The CMS `events` collection is overlaid on it by slug.
@@ -105,8 +107,8 @@ export const fallbackEvents: SiteEvent[] = [
   },
   {
     kind: 'demo',
-    link: `/news/${IEW_STORY_SLUG}`,
-    linkLabel: 'Read the announcement',
+    link: `/news/${IEW_RECAP_STORY_SLUG}`,
+    linkLabel: 'Read the recap',
     location: 'Hochschule Schmalkalden',
     partnerVisibility: true,
     showTime: true,

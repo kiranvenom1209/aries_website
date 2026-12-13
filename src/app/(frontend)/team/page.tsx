@@ -7,7 +7,7 @@ import { RosterPerson } from '@/components/CrewRoster'
 import { MagneticLink } from '@/components/MagneticLink'
 import { PageShell } from '@/components/PageShell'
 import { PartnersBand } from '@/components/PartnersBand'
-import { MENTOR_SLUGS, PRINCIPAL_ADVISOR_SLUGS, crewHeadcount, leapOneCrew, leapTwoCrew } from '@/lib/crews'
+import { LEAP_2_INSIGNIA, MENTOR_SLUGS, PRINCIPAL_ADVISOR_SLUGS, crewHeadcount, leapOneCrew, leapTwoCrew } from '@/lib/crews'
 import type { TeamMember } from '@/lib/team'
 import { getTeam } from '@/lib/team'
 import { absoluteUrl, metadataDescription, pageMetadata, serializeJsonLd } from '@/lib/seo'
@@ -31,6 +31,7 @@ function PrincipalAdvisor({ member, index }: { index: number; member: TeamMember
         {member.imageCredit ? <meta content={member.imageCredit} itemProp="creditText" /> : null}
         {member.imageCreditUrl ? <link href={member.imageCreditUrl} itemProp="acquireLicensePage" /> : null}
         <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <Image alt="Leap-2 Advisor insignia" className="hub-insignia" height={93} src={LEAP_2_INSIGNIA.Advisor} width={58} />
       </div>
       <div className="principal-advisor__copy">
         <small>PRINCIPAL ADVISOR / {String(index + 1).padStart(2, '0')}</small>
@@ -136,6 +137,7 @@ export default async function TeamPage() {
               <div>
                 <Image alt={member.imageAlt} fill sizes="(max-width: 600px) 50vw, 44vw" src={member.image} />
                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <Image alt="Leap-2 Mentor insignia" className="hub-insignia" height={70} src={LEAP_2_INSIGNIA.Mentor} width={44} />
               </div>
               <h3><Link className="member-profile-link" href={`/team/${member.slug}`}>{member.name}</Link></h3>
               <p>{member.position}</p>
