@@ -2,28 +2,40 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-import { type Crew, type CrewEntry, departmentEntries } from '@/lib/crews'
+import { type Crew, type CrewEntry, type CrewRank, departmentEntries } from '@/lib/crews'
 import { metadataDescription } from '@/lib/seo'
 import type { TeamMember } from '@/lib/team'
 import { teamPortrait } from '@/lib/teamPortrait'
 
+export type Insignia = { alt: string; src: string }
+
+/** The crew's own insignia for a rank (Leap-2), or null when the crew has none or no rank is given. */
+export const crewInsignia = (crew: Crew, rank: CrewRank | undefined): Insignia | null =>
+  crew.insignia && rank ? { alt: `${crew.rover} ${rank} insignia`, src: crew.insignia[rank] } : null
+
 // One tile per listing. Rank insignia at the primary post only; a repeat listing carries an
 // "Also …" chip pointing back to the earlier department instead of a second full card.
-export function RosterPerson({ also = [], member, role, showBadge = false }: { also?: string[]; member: TeamMember; role: string; showBadge?: boolean }) {
+// insignia: the crew's own badge for this listing; it replaces the profile's rank badge (null = none).
+export function RosterPerson({
+  also = [],
+  insignia,
+  member,
+  role,
+  showBadge = false,
+}: {
+  also?: string[]
+  insignia?: Insignia | null
+  member: TeamMember
+  role: string
+  showBadge?: boolean
+}) {
   const { key: portraitKey, zoom } = teamPortrait(member)
+  const badge = insignia !== undefined ? insignia : member.rankBadge ? { alt: `${member.rank ?? 'Leadership'} rank insignia`, src: member.rankBadge } : null
   return (
     <article className={`roster-person profile-entry roster-person--${portraitKey}`}>
       <div className="roster-person__portrait">
         <Image alt={`${member.name} — ${role}`} fill sizes={`(max-width: 820px) ${Math.ceil(50 * zoom)}vw, ${Math.ceil(200 * zoom)}px`} src={member.image} />
-        {showBadge && member.rankBadge ? (
-          <Image
-            alt={`${member.rank ?? 'Leadership'} rank insignia`}
-            className="roster-person__rank"
-            height={97}
-            src={member.rankBadge}
-            width={58}
-          />
-        ) : null}
+        {showBadge && badge ? <Image alt={badge.alt} className="roster-person__rank" height={97} src={badge.src} width={58} /> : null}
       </div>
       <div className="roster-person__copy">
         <h4><Link className="member-profile-link" href={`/team/${member.slug}`}>{member.name}</Link></h4>
@@ -61,11 +73,18 @@ export function PendingRosterPerson({ also = [], image, name, role }: { also?: s
 }
 
 export function CommandProfile({ crew, member, number }: { crew: Crew; member: TeamMember; number: string }) {
+  const insignia = crew.insignia ? (crew.commander.ranks ?? []).flatMap((rank) => crewInsignia(crew, rank) ?? []) : null
   return (
     <section className="mission-command-profile profile-entry" id="project-command">
       <div className="mission-command-profile__portrait">
         <Image alt={member.imageAlt} fill sizes="(max-width: 760px) 100vw, 45vw" src={member.image} />
-        {member.rankBadge ? <Image alt="Commander rank insignia" className="mission-command-profile__rank" height={135} src={member.rankBadge} width={86} /> : null}
+        {insignia ? (
+          <div className="mission-command-profile__insignia">
+            {insignia.map((badge) => <Image alt={badge.alt} height={135} key={badge.src} src={badge.src} width={86} />)}
+          </div>
+        ) : member.rankBadge ? (
+          <Image alt="Commander rank insignia" className="mission-command-profile__rank" height={135} src={member.rankBadge} width={86} />
+        ) : null}
       </div>
       <div className="mission-command-profile__copy">
         <span>{number} / PROJECT COMMAND</span><small>{crew.commander.label}</small>
@@ -112,7 +131,14 @@ export function DepartmentManifests({
       const member = bySlug.get(entry.slug)
       const also = earlierPosts(entry.slug, post)
       return member ? (
-        <RosterPerson also={also} key={`${post.code}-${entry.slug}`} member={member} role={entry.role} showBadge={entry.primary} />
+        <RosterPerson
+          also={also}
+          insignia={crew.insignia ? crewInsignia(crew, entry.rank) : undefined}
+          key={`${post.code}-${entry.slug}`}
+          member={member}
+          role={entry.role}
+          showBadge={entry.primary}
+        />
       ) : (
         <PendingRosterPerson also={also} image={entry.image} key={`${post.code}-${entry.slug}`} name={entry.name!} role={entry.role} />
       )

@@ -579,3 +579,44 @@
     object-position: 46% center;
   }
 }
+
+/* Leap-2 project command: Commander and Chief of Mission Control insignia side by side in the top-right
+   corner, small enough to stay on the portrait's plain background clear of the face. */
+.mission-command-profile__insignia {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 3;
+}
+
+.mission-command-profile__insignia img {
+  height: auto;
+  width: 48px;
+}
+
+/* Advisor and mentor insignia on the /team hub portraits. */
+.hub-insignia {
+  height: auto !important;
+  /* The per-portrait zoom rules (`.mentor-profile--<slug> > div > img`) also match the badge. */
+  transform: none !important;
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 58px !important;
+  z-index: 3;
+}
+
+.mentor-profile .hub-insignia {
+  right: 12px;
+  top: 12px;
+  width: 44px !important;
+}
+
+@media (max-width: 760px) {
+  .mission-command-profile__insignia { gap: 6px; right: 12px; top: 12px; }
+  .mission-command-profile__insignia img { width: 36px; }
+  .hub-insignia { right: 12px; top: 12px; width: 46px !important; }
+  .mentor-profile .hub-insignia { width: 36px !important; }
+}

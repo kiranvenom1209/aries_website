@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { getGalleryImages } from '@/lib/gallery.server'
+import type { NewsMedia } from '@/lib/fallbackNews'
 import { getNews } from '@/lib/news'
 import { getTeam, type TeamMember } from '@/lib/team'
 import { profileDate, profileImage } from '@/lib/teamSeo'
@@ -52,12 +53,16 @@ export async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     lastModified: story.publishedAt,
     changeFrequency: 'yearly',
     priority: 0.7,
-    images: [absoluteUrl(story.image)],
+    // Cover plus every photo of the story's media deck (videos are left out of the image sitemap).
+    images: [...new Set([story.image, ...(story.mediaDeck ?? []).filter(isDeckImage).map((media) => media.url)])].map((url) => absoluteUrl(url)),
   }))
 
   const memberRoutes = teamSitemapEntries(members)
   return [...staticRoutes, ...newsRoutes, ...memberRoutes]
 }
+
+const isDeckImage = (media: NewsMedia) =>
+  media.mimeType ? media.mimeType.startsWith('image/') : /\.(?:avif|gif|jpe?g|png|webp)$/i.test(media.url)
 
 const escapeXml = (value: string | number) => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
